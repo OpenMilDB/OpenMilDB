@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BaseMapOption, OverlayOption } from '../types/layers';
+import { SettingsModal } from './SettingsModal';
 
 interface LayerPickerProps {
   baseMaps: BaseMapOption[];
@@ -18,6 +19,7 @@ interface LayerPickerProps {
   onResetNorthNadir: () => void;
   hasIonToken: boolean;
   hasCartoKey: boolean;
+  onRefreshKeys: () => void;
 }
 
 export const LayerPicker: React.FC<LayerPickerProps> = ({
@@ -37,8 +39,10 @@ export const LayerPicker: React.FC<LayerPickerProps> = ({
   onResetNorthNadir,
   hasIonToken,
   hasCartoKey,
+  onRefreshKeys,
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
 
   return (
     <div
@@ -364,9 +368,36 @@ export const LayerPicker: React.FC<LayerPickerProps> = ({
                 Top-Down (Nadir)
               </button>
             </div>
+            <div style={{ marginTop: '10px' }}>
+              <button
+                onClick={() => setIsSettingsOpen(true)}
+                style={{
+                  width: '100%',
+                  backgroundColor: '#333333',
+                  color: '#ffffff',
+                  border: '1px solid #444444',
+                  borderRadius: '3px',
+                  padding: '6px',
+                  fontSize: '11px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                }}
+              >
+                <span>⚙️</span> API Settings
+              </button>
+            </div>
           </div>
         </div>
       )}
+
+      <SettingsModal
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        onSave={onRefreshKeys}
+      />
     </div>
   );
 };

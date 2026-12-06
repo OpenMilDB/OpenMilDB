@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { BASE_MAPS } from '../config/mapConfig';
 import { OverlayOption } from '../types/layers';
+import { getCesiumIonToken, getCartoApiKey } from '../utils/keys';
 
 export function useMapLayers(
   viewer: any,
@@ -19,16 +20,9 @@ export function useMapLayers(
 
     const currentRequestId = ++activeRequestIdRef.current;
 
-    // Check runtime config.json first, then fall back to Vite env variables
-    const ionToken =
-      window.APP_CONFIG?.CESIUM_ION_TOKEN ||
-      import.meta.env.VITE_CESIUM_ION_TOKEN ||
-      '';
-
-    const cartoApiKey =
-      window.APP_CONFIG?.CARTO_API_KEY ||
-      import.meta.env.VITE_CARTO_API_KEY ||
-      '';
+    // Use centralized key getters
+    const ionToken = getCesiumIonToken();
+    const cartoApiKey = getCartoApiKey();
 
     const mapOption =
       BASE_MAPS.find((m) => m.id === activeBaseMapId) ||

@@ -49,8 +49,3 @@ export function createSymbolResource(options: MilitarySymbolOptions): SymbolResu
     pixelOffset: { x: offsetX, y: offsetY },
   };
 }
-
-// Retain legacy export if referenced elsewhere
-export function createSymbolDataUrl(options: MilitarySymbolOptions): string {
-  return createSymbolResource(options).dataUrl;
-}

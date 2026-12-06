@@ -10,18 +10,17 @@ import { useSymbolLayer } from './hooks/useSymbolLayer';
 import { LayerPicker } from './components/LayerPicker';
 import { Compass } from './components/Compass';
 import { CoordinateHUD } from './components/CoordinateHUD';
+import { getCesiumIonToken, getCartoApiKey } from './utils/keys';
 
 export default function App() {
   const { viewer, isReady } = useCesiumViewer('cesiumContainer');
   const { adjustTilt, resetTilt, resetNorthNadir } = useMapCamera(viewer);
   const coords = useCoordinateTracker(viewer, isReady);
 
-  const hasIonToken = Boolean(
-    window.APP_CONFIG?.CESIUM_ION_TOKEN || import.meta.env.VITE_CESIUM_ION_TOKEN
-  );
-  const hasCartoKey = Boolean(
-    window.APP_CONFIG?.CARTO_API_KEY || import.meta.env.VITE_CARTO_API_KEY
-  );
+  const [keysTimestamp, setKeysTimestamp] = useState(Date.now());
+
+  const hasIonToken = Boolean(getCesiumIonToken());
+  const hasCartoKey = Boolean(getCartoApiKey());
 
   const INITIAL_BASEMAP = hasIonToken ? 'bing_aerial' : 'blue_marble_nasa';
 
@@ -178,6 +177,7 @@ export default function App() {
             onResetNorthNadir={resetNorthNadir}
             hasIonToken={hasIonToken}
             hasCartoKey={hasCartoKey}
+            onRefreshKeys={() => setKeysTimestamp(Date.now())}
           />
 
           {isReady && viewer && (
