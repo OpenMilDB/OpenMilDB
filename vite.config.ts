@@ -41,7 +41,10 @@ export default defineConfig({
   },
   server: {
     port: 3000,
-    host: '127.0.0.1', 
+    host: '127.0.0.1',
+    watch: {
+      ignored: ['**/node_modules/**', '**/dist*/**', '**/.git/**'],
+    },
     hmr: {
       protocol: 'ws',
       host: '127.0.0.1',

@@ -20,7 +20,7 @@ npm run dev:vite       # Vite renderer on http://127.0.0.1:3000
 npm run dev:electron   # Electron against that URL (requires VITE_DEV_SERVER_URL)
 ```
 
-`npm run dev` runs both after freeing the port. `npm run build` is `vite build && electron-builder`.
+`npm run dev` frees the port, starts Vite, then launches Electron via `dev:wait-and-electron` once `http://127.0.0.1:3000` responds. `npm run build` runs `npm run typecheck`, then `vite build && electron-builder`.
 
 ## IPC contracts
 
@@ -55,7 +55,7 @@ ISO 3166-1 alpha-3 (`USA`, `UKR`) is the join key between ORBAT command nodes an
 
 ## Data stack
 
-**Current.** No SQLite, Fastify, or migration runner is installed. The renderer keeps `INITIAL_TACTICAL_UNITS` in React state and draws them on the globe. `README.md` still describes a RAM-loaded OpenFactBook JSON mirror. That loader is not in `src/` or `electron/`.
+**Current.** No SQLite, Fastify, or migration runner is installed. The renderer keeps `INITIAL_TACTICAL_UNITS` in React state and draws them on the globe. There is no JSON dump loader in `src/` or `electron/`.
 
 **Planned (`docs/architecture.md`).** Do not add a second store beside this design.
 
