@@ -4,6 +4,7 @@ export interface BaseMapOption {
   category: 'map' | 'imagery';
   type: string;
   url?: string;
+  assetId?: number;
 }
 
 export interface OverlayOption {
@@ -12,6 +13,8 @@ export interface OverlayOption {
   type: string;
   url: string;
   visible: boolean;
+  requiresCartoKey?: boolean;
+  alpha?: number;
 }
 
 export interface LayerPickerProps {
