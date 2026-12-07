@@ -311,9 +311,9 @@ function importOdinExport(db: Database.Database, data: OdinExport) {
   allOobUnits.push(data);
 
   // Sort units so parents are inserted before children
-  const sortedOobUnits = [];
+  const sortedOobUnits: OdinUnit[] = [];
   const visited = new Set<number>();
-  const unitMap = new Map(allOobUnits.map(u => [u.id, u]));
+  const unitMap = new Map<number, OdinUnit>(allOobUnits.map(u => [u.id, u]));
 
   const visit = (id: number) => {
     if (visited.has(id)) return;
