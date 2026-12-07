@@ -233,11 +233,11 @@ export function parseFactbook(db: Database.Database): void {
     INSERT OR REPLACE INTO countries (
       iso_code, name, region, capital, lat, lon, flag_path,
       military_branches, military_expenditures, personnel_strength,
-      profile_md, json_data
+      profile_md, json_data, data_source, data_license, classification
     ) VALUES (
       ?, ?, ?, ?, ?, ?, ?,
       ?, ?, ?,
-      ?, ?
+      ?, ?, ?, ?, ?
     )
   `);
 
@@ -260,7 +260,10 @@ export function parseFactbook(db: Database.Database): void {
         country.expenditures,
         country.strength,
         profileMd,
-        country.rawContent
+        country.rawContent,
+        'CIA World Factbook / OpenFactbook JSON',
+        'CC0',
+        'UNCLASSIFIED'
       );
 
       importedCount++;

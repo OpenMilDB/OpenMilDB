@@ -1,0 +1,20 @@
+{
+  "export": {
+    "flatbuffers": {
+      "outputDir": "./dist/schemas/fbs",
+      "namespace": "OpenMil.Specs"
+    },
+    "targets": [
+      {
+        "name": "d-mdow-sim",
+        "path": "../d-mdow/src/main/resources/schemas",
+        "types": ["fbs"]
+      },
+      {
+        "name": "openmil-viewer",
+        "path": "../OpenMilDB/src/generated",
+        "types": ["fbs", "db"]
+      }
+    ]
+  }
+}

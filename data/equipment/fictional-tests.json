@@ -1,0 +1,14 @@
+{
+  "platforms": [
+    {
+      "id": "FICT-A-XWING",
+      "name": "SIMULATED X-Wing",
+      "category": "AIRCRAFT",
+      "originCountryCode": "USA",
+      "classification": "SIM-CONFIDENTIAL",
+      "caveats": "FICTIONAL-USE-ONLY",
+      "dataSource": "LucasLabs Simulation",
+      "specs": { "max_speed_mach": 5.0 }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "munitions": [
+    {
+      "id": "MUN-SM-6-BLK-I",
+      "name": "RIM-174 Standard ERAM (SM-6) Block I",
+      "type": "MISSILE",
+      "originCountryCode": "USA",
+      "specs": { 
+        "kinematics": { "range_km": 240, "max_speed_mach": 3.5 },
+        "guidance": { "type": "Active/Semi-Active Radar" }
+      }
+    },
+    {
+      "id": "MUN-AIM-120D",
+      "name": "AIM-120D AMRAAM",
+      "type": "MISSILE",
+      "originCountryCode": "USA",
+      "specs": { 
+        "kinematics": { "range_km": 160, "max_speed_mach": 4.0 },
+        "guidance": { "type": "Active Radar" }
+      }
+    },
+    {
+      "id": "MUN-M829A4-APFSDS",
+      "name": "M829A4 APFSDS-T",
+      "type": "SHELL",
+      "originCountryCode": "USA",
+      "specs": { 
+        "lethality": { "type": "Kinetic Energy Penetrator", "caliber": "120mm" }
+      }
+    }
+  ]
+}

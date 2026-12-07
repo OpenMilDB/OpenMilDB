@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Kinematics",
+  "type": "object",
+  "properties": {
+    "max_range_km": { "type": "number" },
+    "max_speed_mach": { "type": "number" },
+    "maneuverability_g": { "type": "number" },
+    "ceiling_m": { "type": "number" }
+  }
+}

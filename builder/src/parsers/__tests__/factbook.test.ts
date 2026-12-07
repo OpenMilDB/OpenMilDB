@@ -24,7 +24,11 @@ describe('Factbook Parser', () => {
         military_expenditures TEXT,
         personnel_strength TEXT,
         profile_md TEXT,
-        json_data TEXT
+        json_data TEXT,
+        data_source TEXT,
+        data_license TEXT,
+        classification TEXT,
+        caveats TEXT
       )
     `);
   });

@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Signatures",
+  "type": "object",
+  "properties": {
+    "radar": {
+      "type": "object",
+      "properties": {
+        "rcs_sm_front": { "type": "number" },
+        "rcs_sm_rear": { "type": "number" },
+        "rcs_sm_left": { "type": "number" },
+        "rcs_sm_right": { "type": "number" },
+        "rcs_sm_top": { "type": "number" },
+        "rcs_sm_bottom": { "type": "number" },
+        "rcs_sm_avg": { "type": "number" }
+      }
+    },
+    "infrared": {
+      "type": "object",
+      "properties": {
+        "ir_signature_base": { "type": "number" }
+      }
+    }
+  }
+}

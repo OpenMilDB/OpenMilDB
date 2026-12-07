@@ -4,6 +4,8 @@ import { parseFactbook } from './src/parsers/factbook.js';
 import { parseEquipment } from './src/parsers/equipment.js';
 import { parseOrbats } from './src/parsers/orbat.js';
 import { syncMediaAssets } from './src/utils/media-sync.js';
+import { generateFlatbufferSchemas } from './src/generators/flatbuffers.js';
+import { validateData } from './src/utils/validate-schemas.js';
 
 function runBuild() {
   console.log('==================================================');
@@ -12,17 +14,24 @@ function runBuild() {
 
   const startTime = Date.now();
 
-  // 1. Initialize DB and apply schema.sql
+  // 1. Validate Schemas
+  console.log('🔍 Validating data against schemas...');
+  validateData();
+
+  // 2. Initialize DB and apply schema.sql
   const db = initDatabase();
 
   try {
-    // 2. Run parsers
+    // 3. Run parsers
     parseFactbook(db);
     parseEquipment(db);
     parseOrbats(db);
 
-    // 3. Sync media files
+    // 4. Sync media files
     syncMediaAssets();
+
+    // 5. Generate Flatbuffer Schemas
+    generateFlatbufferSchemas();
 
     const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
     console.log(`\n==================================================`);

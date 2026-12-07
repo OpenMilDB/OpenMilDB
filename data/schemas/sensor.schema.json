@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sensor",
+  "type": "object",
+  "properties": {
+    "rcs_1sqm_range_km": { "type": "number" },
+    "prob_detect_base": { "type": "number", "minimum": 0, "maximum": 1 },
+    "scan_rate_hz": { "type": "number" },
+    "frequency_band": { "type": "string" },
+    "agile": { "type": "boolean" }
+  }
+}

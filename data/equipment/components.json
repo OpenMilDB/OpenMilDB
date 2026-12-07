@@ -1,0 +1,88 @@
+{
+  "components": [
+    {
+      "id": "COMP-M256-120MM",
+      "name": "M256 120mm Smoothbore Gun",
+      "type": "GUN",
+      "specs": { 
+        "ballistics": { "caliber": "120mm", "rounds_per_min": 6 }
+      }
+    },
+    {
+      "id": "COMP-M2-HB-50CAL",
+      "name": "M2HB .50 Caliber Machine Gun",
+      "type": "GUN",
+      "specs": { 
+        "ballistics": { "caliber": ".50", "type": "Heavy Machine Gun" }
+      }
+    },
+    {
+      "id": "COMP-AN-APG-83",
+      "name": "AN/APG-83 SABR AESA Radar",
+      "type": "RADAR",
+      "specs": { 
+        "scanning": { "type": "AESA", "band": "X-Band" }
+      }
+    },
+    {
+      "id": "COMP-AN-APG-68-V9",
+      "name": "AN/APG-68(V)9 Radar",
+      "type": "RADAR",
+      "specs": { 
+        "scanning": { "type": "Pulse-Doppler" }
+      }
+    },
+    {
+      "id": "COMP-MK41-VLS-90",
+      "name": "Mk 41 VLS (90 Cells)",
+      "type": "VLS",
+      "specs": { "capacity": { "cells": 90 } }
+    },
+    {
+      "id": "COMP-MK41-VLS-96",
+      "name": "Mk 41 VLS (96 Cells)",
+      "type": "VLS",
+      "specs": { "capacity": { "cells": 96 } }
+    },
+    {
+      "id": "COMP-AN-SPY-1D",
+      "name": "AN/SPY-1D Radar",
+      "type": "RADAR",
+      "specs": { 
+        "scanning": { "type": "PESA" }
+      }
+    },
+    {
+      "id": "COMP-AN-SPY-6",
+      "name": "AN/SPY-6(V)1 AMDR",
+      "type": "RADAR",
+      "specs": { 
+        "scanning": { "type": "AESA", "generation": "Next Gen" }
+      }
+    },
+    {
+      "id": "COMP-MK45-5INCH",
+      "name": "Mk 45 5-inch/54 caliber Gun",
+      "type": "GUN",
+      "specs": { 
+        "ballistics": { "caliber": "5-inch" }
+      }
+    },
+    {
+      "id": "COMP-M61A1-20MM",
+      "name": "M61A1 Vulcan 20mm Cannon",
+      "type": "GUN",
+      "specs": { 
+        "ballistics": { "caliber": "20mm", "type": "Gatling" }
+      }
+    },
+    {
+      "id": "COMP-AN-SPY-1D-V",
+      "name": "AN/SPY-1D(V) Radar",
+      "type": "RADAR",
+      "specs": { 
+        "scanning": { "type": "PESA", "variant": "V" }
+      }
+    }
+  ]
+}
