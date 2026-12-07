@@ -1,0 +1,27 @@
+{
+  "name": "open-mil-data",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tactical data pipeline and SQLite compiler for OpenMil",
+  "main": "dist/openmil.db",
+  "scripts": {
+    "build:db": "tsx builder/build.ts",
+    "validate": "tsx builder/src/utils/validate-schemas.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.20.7",
+    "ajv": "^8.17.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.2",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "better-sqlite3@11.10.0": true,
+    "esbuild@0.28.2": true
+  }
+}
