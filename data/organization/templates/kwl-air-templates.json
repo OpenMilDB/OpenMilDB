@@ -1,0 +1,39 @@
+{
+  "templates": [
+    {
+      "id": "TEMPLATE-KWL-AIR-WING",
+      "name": "Kiwiland Air Wing (Mixed Structure)",
+      "domain": "AIR",
+      "source": "SYNTHETIC",
+      "units": [
+        {
+          "id": "TUNIT-KWL-WING-ROOT",
+          "name": "Tactical Air Wing",
+          "echelon": "WING",
+          "sidc": "SFAP----------P"
+        },
+        {
+          "id": "TUNIT-KWL-SQN-MULTI",
+          "parent_id": "TUNIT-KWL-WING-ROOT",
+          "name": "Multi-role Fighter Squadron",
+          "echelon": "SQUADRON",
+          "sidc": "SFAPMF-----A---",
+          "equipment": [
+            { "name": "K-16V Kea", "quantity": 18, "equipment_id": "KWL-A-F16V" }
+          ]
+        },
+        {
+          "id": "TUNIT-KWL-SQN-INT",
+          "parent_id": "TUNIT-KWL-WING-ROOT",
+          "name": "Air Defense Squadron",
+          "echelon": "SQUADRON",
+          "sidc": "SFAPMF-----A---",
+          "equipment": [
+            { "name": "F-CK-1 Ching-kuo", "quantity": 12, "equipment_id": "KWL-A-F-CK-1" },
+            { "name": "Mirage 2000-5EI", "quantity": 12, "equipment_id": "KWL-A-MIRAGE-2000-5" }
+          ]
+        }
+      ]
+    }
+  ]
+}

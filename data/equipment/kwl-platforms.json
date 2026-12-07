@@ -1,0 +1,59 @@
+{
+  "platforms": [
+    {
+      "id": "KWL-A-F16V",
+      "name": "K-16V Kea (KWL F-16V)",
+      "category": "AIRCRAFT",
+      "subcategory": "MULTIROLE",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFAPMF-----A---",
+      "specs": { 
+        "block": "V", 
+        "max_speed_mach": 2.0,
+        "signatures": {
+          "radar": { "rcs_sm_avg": 1.2 }
+        }
+      },
+      "components": [
+        { "componentId": "COMP-AN-APG-83", "quantity": 1 },
+        { "componentId": "COMP-M61A1-20MM", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "KWL-A-F-CK-1",
+      "name": "F-CK-1 Ching-kuo (Indigenous Defense Fighter)",
+      "category": "AIRCRAFT",
+      "subcategory": "INTERCEPTOR",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFAPMF-----A---",
+      "specs": { 
+        "max_speed_mach": 1.8,
+        "signatures": {
+          "radar": { "rcs_sm_avg": 2.5 }
+        }
+      },
+      "components": [
+        { "componentId": "COMP-AN-APG-67", "quantity": 1 },
+        { "componentId": "COMP-M61A1-20MM", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "KWL-A-MIRAGE-2000-5",
+      "name": "Mirage 2000-5EI",
+      "category": "AIRCRAFT",
+      "subcategory": "INTERCEPTOR",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFAPMF-----A---",
+      "specs": { 
+        "max_speed_mach": 2.2,
+        "signatures": {
+          "radar": { "rcs_sm_avg": 1.5 }
+        }
+      },
+      "components": [
+        { "componentId": "COMP-RDY-RADAR", "quantity": 1 },
+        { "componentId": "COMP-DEFA-554", "quantity": 2 }
+      ]
+    }
+  ]
+}

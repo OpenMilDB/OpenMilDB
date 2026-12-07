@@ -62,9 +62,12 @@ This file tracks the "what" and "why" of the database structure and pipeline dec
 - **Problem**: ODIN equipment is currently imported as raw strings (e.g., "M1A2 SEPv3").
 - **Task**: Implement a fuzzy-matcher and lookup table in `builder/src/parsers/organization.ts` to link `toe_equipment.equipment_name` to our high-fidelity `equipment.id`.
 
-### Fictional Country Support
-- **Problem**: ODIN uses fictional ISO codes (e.g., `XC`, `XD`) for DATE World nations (Arnland, Donovia, etc.).
-- **Task**: Create `data/factbook/fictional-nations.json` to provide metadata for these countries, allowing the OOB importer to satisfy foreign key constraints without falling back to `USA`.
+## 11. Support for Training & Fictional Entities
+- **Decision**: Added `data/factbook-training` to the Factbook importer and a global `is_fictional` flag to the `countries` table.
+- **Why**: 
+    - **Simulation Readiness**: Supports non-real-world training scenarios (e.g., Kiwiland, Emutopia) without polluting the "Real World" Factbook files.
+    - **Uniform Metadata**: These entities get the same relational metadata (capital, coordinates, military branches) as real countries, ensuring the UI and simulation work identically for both.
+    - **Automatic Marking**: Any JSON found in `factbook-training` is automatically flagged as `is_fictional = 1`.
 
 ### Flatbuffer Enhancements (ETA: 1+ Month)
 - **Nested FBS Generation**: Currently, the FBS generator flattens complex objects or treats them as strings. When sim requirements solidify, the generator should be updated to handle nested tables and enums.

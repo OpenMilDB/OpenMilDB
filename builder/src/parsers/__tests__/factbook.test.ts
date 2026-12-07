@@ -28,9 +28,24 @@ describe('Factbook Parser', () => {
         data_source TEXT,
         data_license TEXT,
         classification TEXT,
-        caveats TEXT
+        caveats TEXT,
+        is_fictional INTEGER DEFAULT 0
       )
     `);
+  });
+
+  it('should import fictional entities from data directory', () => {
+    parseFactbook(db);
+
+    const row = db.prepare('SELECT * FROM countries WHERE iso_code = ?').get('KWL') as any;
+    expect(row).toBeDefined();
+    expect(row.name).toBe('Kiwiland');
+    expect(row.is_fictional).toBe(1);
+
+    const row2 = db.prepare('SELECT * FROM countries WHERE iso_code = ?').get('EMU') as any;
+    expect(row2).toBeDefined();
+    expect(row2.name).toBe('Emutopia');
+    expect(row2.is_fictional).toBe(1);
   });
 
   it('should import a major country with complex military data (USA)', () => {

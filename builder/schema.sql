@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS countries (
     lat REAL,                                  -- Latitude centroid for flag pin
     lon REAL,                                  -- Longitude centroid for flag pin
     flag_path TEXT,                            -- Local path e.g. 'media/flags/usa.png'
+    is_fictional INTEGER DEFAULT 0,            -- 1 for training/fictional entities, 0 for real nations
     
     -- Extracted Military Metrics for fast querying/filtering
     military_branches TEXT,                    -- Service branches text

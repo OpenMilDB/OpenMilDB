@@ -7,6 +7,7 @@ import { parseFactbookCoordinates } from '../utils/coordinates.js';
 
 const EXTERNAL_DIR = path.join(__dirname, '../../../external');
 const FACTBOOK_ROOT = path.join(EXTERNAL_DIR, 'factbook.json');
+const TRAINING_ROOT = path.join(__dirname, '../../../data/factbook-training');
 const PROFILES_ROOT = path.join(EXTERNAL_DIR, 'country-profiles');
 
 const IGNORED_JSON_FILES = new Set([
@@ -93,13 +94,43 @@ function parseMarkdownMetadata(mdContent: string): {
 }
 
 export function parseFactbook(db: Database.Database): void {
+  // 0. Import Fictional Entities
+  const FICTIONAL_PATH = path.join(__dirname, '../../../data/fictional-entities.json');
+  if (fs.existsSync(FICTIONAL_PATH)) {
+    const fictionalData = JSON.parse(fs.readFileSync(FICTIONAL_PATH, 'utf8'));
+    const insertFictional = db.prepare(`
+      INSERT OR REPLACE INTO countries (
+        iso_code, name, region, capital, is_fictional, json_data, data_source, data_license
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    
+    for (const entity of fictionalData.fictional_entities || []) {
+      insertFictional.run(
+        entity.iso_code,
+        entity.name,
+        entity.region || null,
+        entity.capital || null,
+        1,
+        entity.json_data || '{}',
+        entity.data_source || 'Unknown',
+        entity.data_license || 'Unknown'
+      );
+    }
+    console.log(`🎭 Imported ${fictionalData.fictional_entities?.length || 0} fictional entities.`);
+  }
+
   if (!fs.existsSync(FACTBOOK_ROOT)) {
     console.warn(`⚠ Factbook directory not found at ${FACTBOOK_ROOT}. Skipping Factbook import.`);
     return;
   }
 
-  console.log('📦 Scanning Open Factbook directory tree...');
+  console.log('📦 Scanning Factbook directory trees...');
   const jsonFiles = getAllJsonFiles(FACTBOOK_ROOT);
+  
+  if (fs.existsSync(TRAINING_ROOT)) {
+    console.log(`📦 Adding training data from ${TRAINING_ROOT}...`);
+    getAllJsonFiles(TRAINING_ROOT, jsonFiles);
+  }
 
   if (jsonFiles.length === 0) {
     console.warn('⚠ No valid JSON files found inside external/openfactbook.');
@@ -127,10 +158,12 @@ export function parseFactbook(db: Database.Database): void {
     expenditures: string | null;
     strength: string | null;
     rawContent: string;
+    isFictional: number;
   }> = [];
 
   for (const filePath of jsonFiles) {
     try {
+      const isFictional = filePath.includes('factbook-training') ? 1 : 0;
       const rawContent = fs.readFileSync(filePath, 'utf8');
       const countryData = JSON.parse(rawContent);
 
@@ -188,7 +221,8 @@ export function parseFactbook(db: Database.Database): void {
         branches,
         expenditures,
         strength,
-        rawContent
+        rawContent,
+        isFictional
       });
     } catch (err) {
       console.error(`❌ Error scanning JSON file ${filePath}:`, err);
@@ -233,11 +267,13 @@ export function parseFactbook(db: Database.Database): void {
     INSERT OR REPLACE INTO countries (
       iso_code, name, region, capital, lat, lon, flag_path,
       military_branches, military_expenditures, personnel_strength,
-      profile_md, json_data, data_source, data_license, classification
+      profile_md, json_data, data_source, data_license, classification,
+      is_fictional
     ) VALUES (
       ?, ?, ?, ?, ?, ?, ?,
       ?, ?, ?,
-      ?, ?, ?, ?, ?
+      ?, ?, ?, ?, ?,
+      ?
     )
   `);
 
@@ -263,7 +299,8 @@ export function parseFactbook(db: Database.Database): void {
         country.rawContent,
         'CIA World Factbook / OpenFactbook JSON',
         'CC0',
-        'UNCLASSIFIED'
+        'UNCLASSIFIED',
+        country.isFictional
       );
 
       importedCount++;

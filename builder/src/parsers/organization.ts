@@ -296,7 +296,7 @@ function importOdinExport(db: Database.Database, data: OdinExport) {
   insertOob.run(
     oobId,
     data.organization?.name || 'Imported ODIN OOB',
-    countryExists ? isoCode : 'USA', // Fallback to USA if country not found, or we could handle differently
+    countryExists ? isoCode : 'KWL', // Fallback to KWL (Kiwiland) if country not found
     'UNCLASSIFIED'
   );
 

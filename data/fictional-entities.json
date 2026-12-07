@@ -1,0 +1,46 @@
+{
+  "fictional_entities": [
+    {
+      "iso_code": "ARN",
+      "name": "Arnland",
+      "region": "Northern Europe",
+      "capital": "Arnhem",
+      "is_fictional": 1,
+      "json_data": "{}",
+      "data_source": "ODIN DATE World",
+      "data_license": "Public Domain"
+    },
+    {
+      "iso_code": "DON",
+      "name": "Donovia",
+      "region": "Eurasia",
+      "is_fictional": 1,
+      "json_data": "{}",
+      "data_source": "ODIN DATE World"
+    },
+    {
+      "iso_code": "MIN",
+      "name": "Minaria",
+      "region": "Caspian",
+      "is_fictional": 1,
+      "json_data": "{}",
+      "data_source": "ODIN DATE World"
+    },
+    {
+      "iso_code": "KWL",
+      "name": "Kiwiland",
+      "region": "Oceania",
+      "is_fictional": 1,
+      "json_data": "{}",
+      "data_source": "Synthetic"
+    },
+    {
+      "iso_code": "EMU",
+      "name": "Emutopia",
+      "region": "Oceania",
+      "is_fictional": 1,
+      "json_data": "{}",
+      "data_source": "Synthetic"
+    }
+  ]
+}

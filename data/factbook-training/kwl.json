@@ -1,0 +1,44 @@
+{
+  "Introduction": {
+    "Background": {
+      "text": "Kiwiland is a training entity located in the South Pacific. It shares the same geographic footprint as New Zealand for simulation purposes."
+    }
+  },
+  "Geography": {
+    "Location": {
+      "text": "Oceania, islands in the South Pacific Ocean, southeast of Australia"
+    },
+    "Geographic coordinates": {
+      "text": "41 00 S, 174 00 E"
+    },
+    "Map references": {
+      "text": "Oceania"
+    }
+  },
+  "Government": {
+    "Country name": {
+      "conventional short form": {
+        "text": "Kiwiland"
+      },
+      "conventional long form": {
+        "text": "Democratic Republic of Kiwiland"
+      }
+    },
+    "Capital": {
+      "name": {
+        "text": "Wellington"
+      }
+    }
+  },
+  "Military and Security": {
+    "Military and security forces": {
+      "text": "Kiwiland Defense Force (KDF): Kiwiland Army, Kiwiland Naval Service, Kiwiland Tactical Air Command"
+    },
+    "Military expenditures": {
+      "text": "2.5% of GDP (2025 est.)"
+    },
+    "Military and security service personnel strengths": {
+      "text": "approximately 25,000 active duty personnel"
+    }
+  }
+}

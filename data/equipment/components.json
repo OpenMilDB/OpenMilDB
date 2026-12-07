@@ -83,6 +83,30 @@
       "specs": { 
         "scanning": { "type": "PESA", "variant": "V" }
       }
+    },
+    {
+      "id": "COMP-AN-APG-67",
+      "name": "AN/APG-67 Multi-mode Radar",
+      "type": "RADAR",
+      "specs": { 
+        "scanning": { "type": "Pulse-Doppler" }
+      }
+    },
+    {
+      "id": "COMP-RDY-RADAR",
+      "name": "Thomson-CSF RDY Radar",
+      "type": "RADAR",
+      "specs": { 
+        "scanning": { "type": "Pulse-Doppler" }
+      }
+    },
+    {
+      "id": "COMP-DEFA-554",
+      "name": "DEFA 554 30mm Cannon",
+      "type": "GUN",
+      "specs": { 
+        "ballistics": { "caliber": "30mm" }
+      }
     }
   ]
 }

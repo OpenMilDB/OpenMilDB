@@ -1,0 +1,31 @@
+{
+  "oobs": [
+    {
+      "id": "OOB-KWL-AIR-FORCE",
+      "name": "Kiwiland Tactical Air Command",
+      "iso_code": "KWL",
+      "units": [
+        {
+          "id": "UNIT-KWL-TAC-ROOT",
+          "template_unit_id": "TUNIT-KWL-WING-ROOT",
+          "name": "Kiwiland 1st Tactical Air Wing",
+          "sidc": "SFAP----------P"
+        },
+        {
+          "id": "UNIT-KWL-SQN-1",
+          "parent_id": "UNIT-KWL-TAC-ROOT",
+          "template_unit_id": "TUNIT-KWL-SQN-MULTI",
+          "name": "401 Squadron 'The Keas'",
+          "sidc": "SFAPMF-----A---"
+        },
+        {
+          "id": "UNIT-KWL-SQN-2",
+          "parent_id": "UNIT-KWL-TAC-ROOT",
+          "template_unit_id": "TUNIT-KWL-SQN-INT",
+          "name": "402 Interceptor Squadron",
+          "sidc": "SFAPMF-----A---"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "Introduction": {
+    "Background": {
+      "text": "Emutopia is a large training entity occupying the Australian continent for simulation purposes. It was established to support joint regional exercises."
+    }
+  },
+  "Geography": {
+    "Location": {
+      "text": "Oceania, continent between the Indian Ocean and the South Pacific Ocean"
+    },
+    "Geographic coordinates": {
+      "text": "27 00 S, 133 00 E"
+    },
+    "Map references": {
+      "text": "Oceania"
+    }
+  },
+  "Government": {
+    "Country name": {
+      "conventional short form": {
+        "text": "Emutopia"
+      },
+      "conventional long form": {
+        "text": "Federated States of Emutopia"
+      }
+    },
+    "Capital": {
+      "name": {
+        "text": "Canberra"
+      }
+    }
+  },
+  "Military and Security": {
+    "Military and security forces": {
+      "text": "Emutopia Defense Force (EDF): Emutopia Land Command, Emutopia Maritime Command, Emutopia Aerospace Command"
+    },
+    "Military expenditures": {
+      "text": "2.1% of GDP (2025 est.)"
+    },
+    "Military and security service personnel strengths": {
+      "text": "approximately 60,000 active duty personnel"
+    }
+  }
+}
