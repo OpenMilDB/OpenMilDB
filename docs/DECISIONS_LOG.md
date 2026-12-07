@@ -42,9 +42,29 @@ This file tracks the "what" and "why" of the database structure and pipeline dec
 - **Decision**: Integrated `ajv` (JSON Schema Validator) into the build process.
 - **Why**: Prevents "garbage in, garbage out" by failing the build if the source JSON files in `data/equipment/` don't conform to the required specifications.
 
+## 9. Force Structure Architecture (TO&E vs. Engineering)
+- **Decision**: Separated "Fixed" hardware (Engineering/Platform) from "Detachable" hardware (Organization/TO&E).
+- **Why**: Allows the simulation to distinguish between factory-installed components (Radars) and field-assigned assets (Towed trailers).
+- **Documentation**: Detailed mapping found in `docs/design/force-structure-architecture.md`.
+
+## 10. Automated ODIN Data Ingestion (Tier 1 & Tier 2)
+- **Decision**: Implemented a parser for TRADOC ODIN DATE World JSON exports that populates both Tier 1 (Templates) and Tier 2 (National OOBs) simultaneously.
+- **Why**: 
+    - **Speed**: Bulk ingestion of thousands of units and equipment assignments from a single source.
+    - **Accuracy**: Preserves ODIN's internal hierarchy and "Charlie" code symbology.
+    - **Relational Integrity**: Uses a topological sort during import to ensure parents exist in SQLite before children are attached.
+
 ---
 
 # Future Roadmap & Deferred Work
+
+### ODIN Equipment Hydration (ETA: Immediate)
+- **Problem**: ODIN equipment is currently imported as raw strings (e.g., "M1A2 SEPv3").
+- **Task**: Implement a fuzzy-matcher and lookup table in `builder/src/parsers/organization.ts` to link `toe_equipment.equipment_name` to our high-fidelity `equipment.id`.
+
+### Fictional Country Support
+- **Problem**: ODIN uses fictional ISO codes (e.g., `XC`, `XD`) for DATE World nations (Arnland, Donovia, etc.).
+- **Task**: Create `data/factbook/fictional-nations.json` to provide metadata for these countries, allowing the OOB importer to satisfy foreign key constraints without falling back to `USA`.
 
 ### Flatbuffer Enhancements (ETA: 1+ Month)
 - **Nested FBS Generation**: Currently, the FBS generator flattens complex objects or treats them as strings. When sim requirements solidify, the generator should be updated to handle nested tables and enums.

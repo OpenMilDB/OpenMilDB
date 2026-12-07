@@ -1,0 +1,23 @@
+{
+  "oobs": [
+    {
+      "id": "OOB-USA-SDA-TRANSPORT-L1",
+      "name": "SDA Tranche 1 Transport Layer",
+      "iso_code": "USA",
+      "units": [
+        {
+          "id": "UNIT-SDA-T1-ROOT",
+          "template_unit_id": "TUNIT-LEO-CONSTELLATION-ROOT",
+          "name": "SDA T1 Transport Shell",
+          "sidc": "SSPS----------P",
+          "specs": {
+            "orbital_altitude_km": 1000,
+            "inclination_deg": 81.0,
+            "planes_count": 7,
+            "sats_per_plane": 18
+          }
+        }
+      ]
+    }
+  ]
+}

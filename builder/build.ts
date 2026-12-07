@@ -3,6 +3,7 @@ import { initDatabase } from './src/db.js';
 import { parseFactbook } from './src/parsers/factbook.js';
 import { parseEquipment } from './src/parsers/equipment.js';
 import { parseOrbats } from './src/parsers/orbat.js';
+import { parseOrganization } from './src/parsers/organization.js';
 import { syncMediaAssets } from './src/utils/media-sync.js';
 import { generateFlatbufferSchemas } from './src/generators/flatbuffers.js';
 import { validateData } from './src/utils/validate-schemas.js';
@@ -26,6 +27,7 @@ function runBuild() {
     // 3. Run parsers
     parseFactbook(db);
     parseEquipment(db);
+    parseOrganization(db);
     parseOrbats(db);
 
     // 4. Sync media files

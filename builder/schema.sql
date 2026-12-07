@@ -119,3 +119,83 @@ CREATE TABLE IF NOT EXISTS unit_equipment (
     FOREIGN KEY(unit_id) REFERENCES orbat_units(id) ON DELETE CASCADE,
     FOREIGN KEY(equipment_id) REFERENCES equipment(id) ON DELETE CASCADE
 );
+
+-- ------------------------------------------------------------------------------
+-- 8. TIER 1: TO&E TEMPLATES (Organization Blueprints)
+-- ------------------------------------------------------------------------------
+
+-- Generic Blueprints (e.g., 'TEMPLATE-US-ABCT-2024')
+CREATE TABLE IF NOT EXISTS toe_templates (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    domain TEXT NOT NULL,                      -- 'LAND', 'AIR', 'SEA', 'SPACE'
+    description TEXT,
+    source TEXT,                               -- 'ODIN', 'MANUAL', 'SYNTHETIC'
+    version TEXT,
+    metadata_json TEXT                         -- Domain-specific global stats
+);
+
+-- Unit Hierarchy within a Template (Blueprint Units)
+CREATE TABLE IF NOT EXISTS toe_units (
+    id TEXT PRIMARY KEY,
+    template_id TEXT NOT NULL,
+    parent_id TEXT,                            -- Self-link for hierarchy
+    name TEXT NOT NULL,                        -- e.g., 'Tank Company'
+    echelon TEXT,                              -- 'BRIGADE', 'BATTALION', 'COMPANY'
+    default_sidc TEXT,                         -- String SIDC (15-char) or Charlie Code
+    FOREIGN KEY(template_id) REFERENCES toe_templates(id) ON DELETE CASCADE,
+    FOREIGN KEY(parent_id) REFERENCES toe_units(id) ON DELETE CASCADE
+);
+
+-- Equipment assigned to a Blueprint Unit (Detachable Hardware)
+CREATE TABLE IF NOT EXISTS toe_equipment (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    toe_unit_id TEXT NOT NULL,
+    equipment_name TEXT NOT NULL,              -- Name from source (e.g., 'M1A2 SEPv3')
+    equipment_id TEXT,                         -- Linked high-fidelity ID
+    quantity INTEGER DEFAULT 1,
+    mount_type TEXT DEFAULT 'E',               -- 'E' (Equipment), 'W' (Towed), 'M' (Mounted)
+    parent_equipment_id INTEGER,               -- Self-link for nested mounting
+    dis_string TEXT,                           -- Optional DIS Enumeration
+    FOREIGN KEY(toe_unit_id) REFERENCES toe_units(id) ON DELETE CASCADE,
+    FOREIGN KEY(equipment_id) REFERENCES equipment(id) ON DELETE SET NULL
+);
+
+-- Personnel/Billets assigned to a Blueprint Unit
+CREATE TABLE IF NOT EXISTS toe_personnel (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    toe_unit_id TEXT NOT NULL,
+    billet_name TEXT NOT NULL,                 -- e.g., 'Commander', 'Gunner'
+    rank_designation TEXT,
+    quantity INTEGER DEFAULT 1,
+    FOREIGN KEY(toe_unit_id) REFERENCES toe_units(id) ON DELETE CASCADE
+);
+
+-- ------------------------------------------------------------------------------
+-- 9. TIER 2: NATIONAL OOB (Hydrated Force Structure)
+-- ------------------------------------------------------------------------------
+
+-- A Country's real-world force (e.g., 'OOB-POL-18-MECH')
+CREATE TABLE IF NOT EXISTS national_oobs (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    iso_code TEXT NOT NULL,
+    classification TEXT DEFAULT 'UNCLASSIFIED',
+    effective_date DATE,
+    FOREIGN KEY(iso_code) REFERENCES countries(iso_code)
+);
+
+-- Actual units in the National OOB
+CREATE TABLE IF NOT EXISTS oob_units (
+    id TEXT PRIMARY KEY,
+    oob_id TEXT NOT NULL,
+    template_unit_id TEXT,                     -- Link to Tier 1 Blueprint
+    parent_id TEXT,                            -- Actual hierarchy
+    name TEXT NOT NULL,                        -- Actual unit name
+    uic TEXT,                                  -- Unit Identification Code
+    sidc TEXT,
+    specs_json TEXT,                           -- Non-state properties (e.g. Orbitals)
+    FOREIGN KEY(oob_id) REFERENCES national_oobs(id) ON DELETE CASCADE,
+    FOREIGN KEY(template_unit_id) REFERENCES toe_units(id) ON DELETE SET NULL,
+    FOREIGN KEY(parent_id) REFERENCES oob_units(id) ON DELETE CASCADE
+);
