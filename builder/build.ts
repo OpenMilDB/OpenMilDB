@@ -6,6 +6,7 @@ import { parseOrbats } from './src/parsers/orbat.js';
 import { syncMediaAssets } from './src/utils/media-sync.js';
 import { generateFlatbufferSchemas } from './src/generators/flatbuffers.js';
 import { validateData } from './src/utils/validate-schemas.js';
+import { exportAssets } from './src/utils/exporter.js';
 
 function runBuild() {
   console.log('==================================================');
@@ -32,6 +33,9 @@ function runBuild() {
 
     // 5. Generate Flatbuffer Schemas
     generateFlatbufferSchemas();
+
+    // 6. Export assets to targets
+    exportAssets();
 
     const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
     console.log(`\n==================================================`);

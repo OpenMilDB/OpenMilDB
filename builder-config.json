@@ -12,7 +12,7 @@
       },
       {
         "name": "openmil-viewer",
-        "path": "../OpenMilDB/src/generated",
+        "path": "../OpenMilDB/public/data",
         "types": ["fbs", "db"]
       }
     ]
