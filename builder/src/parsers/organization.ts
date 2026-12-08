@@ -198,15 +198,37 @@ export function parseOrganization(db: Database.Database): void {
     const files = fs.readdirSync(OOBS_DIR).filter(f => f.endsWith('.json'));
     for (const file of files) {
       const data = JSON.parse(fs.readFileSync(path.join(OOBS_DIR, file), 'utf8'));
-      const oobs = data.oobs || [];
+      
+      // Handle alternative "orbats" key
+      const oobs = data.oobs || data.orbats || [];
 
       for (const oob of oobs) {
+        const isoCode = oob.iso_code || oob.country || 'XX';
         db.prepare('INSERT OR REPLACE INTO national_oobs (id, name, iso_code, classification, effective_date) VALUES (?, ?, ?, ?, ?)')
-          .run(oob.id, oob.name, oob.iso_code, oob.classification || 'UNCLASSIFIED', oob.effective_date || null);
+          .run(oob.id, oob.name, isoCode, oob.classification || 'UNCLASSIFIED', oob.effective_date || null);
 
         for (const u of (oob.units || [])) {
-          db.prepare('INSERT OR REPLACE INTO oob_units (id, oob_id, template_unit_id, parent_id, name, sidc, specs_json) VALUES (?, ?, ?, ?, ?, ?, ?)')
-            .run(u.id, oob.id, u.template_unit_id || null, u.parent_id || null, u.name, u.sidc, JSON.stringify(u.specs || {}));
+          const templateId = u.template_unit_id || u.template_id || null;
+          // Verify if templateId is actually a template root or a unit within a template
+          let finalTemplateUnitId = null;
+          if (templateId) {
+            // Check if it's a direct link to a toe_unit
+            const unitExists = db.prepare('SELECT 1 FROM toe_units WHERE id = ?').get(templateId);
+            if (unitExists) {
+              finalTemplateUnitId = templateId;
+            } else {
+              // Check if it's a template_id, if so, find its root unit
+              const rootUnit = db.prepare('SELECT id FROM toe_units WHERE template_id = ? AND parent_id IS NULL').get(templateId) as { id: string } | undefined;
+              if (rootUnit) {
+                finalTemplateUnitId = rootUnit.id;
+              } else {
+                console.warn(`⚠ Template/Unit ${templateId} not found for unit ${u.id}. Setting template_unit_id to NULL.`);
+              }
+            }
+          }
+
+          db.prepare('INSERT OR REPLACE INTO oob_units (id, oob_id, template_unit_id, parent_id, name, echelon, sidc, specs_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+            .run(u.id, oob.id, finalTemplateUnitId, u.parent_id || null, u.name, u.echelon || null, u.sidc, JSON.stringify(u.specs || u.location || {}));
         }
       }
     }

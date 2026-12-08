@@ -107,6 +107,72 @@
       "specs": { 
         "ballistics": { "caliber": "30mm" }
       }
+    },
+    {
+      "id": "COMP-AN-MPQ-65",
+      "name": "AN/MPQ-65 Radar",
+      "type": "RADAR",
+      "specs": { "scanning": { "type": "PESA" } }
+    },
+    {
+      "id": "COMP-AORANGI-PHASED-ARRAY",
+      "name": "Aorangi Phased Array Radar",
+      "type": "RADAR",
+      "specs": { "scanning": { "type": "AESA" } }
+    },
+    {
+      "id": "COMP-M284-155MM",
+      "name": "M284 155mm Howitzer",
+      "type": "GUN",
+      "specs": { "ballistics": { "caliber": "155mm" } }
+    },
+    {
+      "id": "COMP-MK44-30MM",
+      "name": "Mk 44 Bushmaster II 30mm Chain Gun",
+      "type": "GUN",
+      "specs": { "ballistics": { "caliber": "30mm" } }
+    },
+    {
+      "id": "COMP-M68-105MM",
+      "name": "M68 105mm Rifled Gun",
+      "type": "GUN",
+      "specs": { "ballistics": { "caliber": "105mm" } }
+    },
+    {
+      "id": "COMP-AN-APG-78",
+      "name": "AN/APG-78 Longbow Radar",
+      "type": "RADAR",
+      "specs": { "scanning": { "type": "Millimeter Wave" } }
+    },
+    {
+      "id": "COMP-M230-30MM",
+      "name": "M230 Chain Gun",
+      "type": "GUN",
+      "specs": { "ballistics": { "caliber": "30mm" } }
+    },
+    {
+      "id": "COMP-M197-20MM",
+      "name": "M197 Gatling Cannon",
+      "type": "GUN",
+      "specs": { "ballistics": { "caliber": "20mm" } }
+    },
+    {
+      "id": "COMP-EMU-125MM",
+      "name": "125mm Smoothbore Gun",
+      "type": "GUN",
+      "specs": { "ballistics": { "caliber": "125mm" } }
+    },
+    {
+      "id": "COMP-EMU-30MM",
+      "name": "30mm Automatic Cannon",
+      "type": "GUN",
+      "specs": { "ballistics": { "caliber": "30mm" } }
+    },
+    {
+      "id": "COMP-EMU-AESA-V1",
+      "name": "Emu-Eye AESA Radar",
+      "type": "RADAR",
+      "specs": { "scanning": { "type": "AESA" } }
     }
   ]
 }

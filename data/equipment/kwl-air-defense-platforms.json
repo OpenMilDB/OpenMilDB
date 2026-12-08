@@ -1,0 +1,58 @@
+{
+  "platforms": [
+    {
+      "id": "KWL-AD-MIM104-PAC3",
+      "name": "MIM-104 Patriot PAC-3 (KWL SAM)",
+      "category": "AIR_DEFENSE",
+      "subcategory": "LONG_RANGE_SAM",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFGPE---------",
+      "specs": {
+        "max_range_km": 160,
+        "max_altitude_m": 24000
+      },
+      "components": [
+        { "componentId": "COMP-AN-MPQ-65", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "KWL-AD-AORANGI-3",
+      "name": "Aorangi-3 (KWL Tien Kung III / Sky Bow III)",
+      "category": "AIR_DEFENSE",
+      "subcategory": "LONG_RANGE_SAM",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFGPE---------",
+      "specs": {
+        "max_range_km": 200,
+        "max_altitude_m": 30000
+      },
+      "components": [
+        { "componentId": "COMP-AORANGI-PHASED-ARRAY", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "KWL-AD-KAREAREA-L",
+      "name": "Kārearea-L (KWL Land-based Tien Chien II / Sky Sword II)",
+      "category": "AIR_DEFENSE",
+      "subcategory": "MEDIUM_RANGE_SAM",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFGPE---------",
+      "specs": {
+        "max_range_km": 30,
+        "max_altitude_m": 15000
+      }
+    },
+    {
+      "id": "KWL-AD-TUATARA",
+      "name": "Tuatara (KWL Antelope Air Defense System)",
+      "category": "AIR_DEFENSE",
+      "subcategory": "SHORT_RANGE_SAM",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFGPE---------",
+      "specs": {
+        "max_range_km": 9,
+        "max_altitude_m": 5000
+      }
+    }
+  ]
+}

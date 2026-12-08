@@ -194,6 +194,7 @@ CREATE TABLE IF NOT EXISTS oob_units (
     parent_id TEXT,                            -- Actual hierarchy
     name TEXT NOT NULL,                        -- Actual unit name
     uic TEXT,                                  -- Unit Identification Code
+    echelon TEXT,                              -- 'BRIGADE', 'BATTALION', 'COMPANY'
     sidc TEXT,
     specs_json TEXT,                           -- Non-state properties (e.g. Orbitals)
     FOREIGN KEY(oob_id) REFERENCES national_oobs(id) ON DELETE CASCADE,

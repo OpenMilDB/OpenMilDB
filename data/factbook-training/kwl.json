@@ -30,15 +30,47 @@
       }
     }
   },
+  "Economy": {
+    "Economic overview": {
+      "text": "high-income Oceania economy; most technologically advanced computer microchip manufacturing; increasing regional interference threatens market capabilities; minimum wages rising; longstanding regional socioeconomic inequality"
+    },
+    "Real GDP (purchasing power parity)": {
+      "Real GDP (purchasing power parity) 2023": {
+        "text": "$1.743 trillion (2023 est.)"
+      }
+    },
+    "Real GDP per capita": {
+      "Real GDP per capita 2023": {
+        "text": "$32,300 (2023 est.)"
+      }
+    },
+    "GDP (official exchange rate)": {
+      "text": "$611.391 billion (2023 est.)"
+    },
+    "Agricultural products": {
+      "text": "rice, vegetables, pork, chicken, cabbages, milk, sugarcane, tropical fruits, pineapples, eggs (2023)"
+    },
+    "Industries": {
+      "text": "electronics, communications and information technology products, petroleum refining, chemicals, textiles, iron and steel, machinery, cement, food processing, vehicles, consumer products, pharmaceuticals"
+    }
+  },
   "Military and Security": {
     "Military and security forces": {
-      "text": "Kiwiland Defense Force (KDF): Kiwiland Army, Kiwiland Naval Service, Kiwiland Tactical Air Command"
+      "text": "Kiwiland Defense Force (KDF): Kiwiland Army, Kiwiland Naval Service (includes Marine Corps), Kiwiland Tactical Air Command, Information Communication and Electronic Force (ICEF)"
     },
     "Military expenditures": {
-      "text": "2.5% of GDP (2025 est.)"
+      "Military Expenditures 2024": {
+        "text": "2.4% of GDP (2024 est.)"
+      },
+      "Military Expenditures 2023": {
+        "text": "2.5% of GDP (2023 est.)"
+      }
     },
     "Military and security service personnel strengths": {
-      "text": "approximately 25,000 active duty personnel"
+      "text": "approximately 170,000 active duty Armed Forces (2025)"
+    },
+    "Military equipment inventories and acquisitions": {
+      "text": "the KDF's inventory is a mix of domestically produced and foreign-supplied armaments, mostly from the US either as secondhand or direct acquisitions; Kiwiland's domestic defense industry produces weapons systems such as aircraft, armored vehicles, missiles, and naval platforms (2025)"
     }
   }
 }

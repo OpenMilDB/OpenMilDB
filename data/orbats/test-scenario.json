@@ -1,0 +1,23 @@
+{
+  "orbatId": "test-scenario-2024",
+  "units": [
+    {
+      "id": "UNIT-TEST-1",
+      "name": "1st Test Battalion",
+      "sidc": "SFGPU---------G",
+      "echelon": "BATTALION",
+      "affiliation": "FRIENDLY",
+      "coordinates": {
+        "lat": 45.0,
+        "lon": 15.0,
+        "elevationMsl": 100
+      },
+      "equipment": [
+        {
+          "equipmentId": "USA-V-M1A2-SEPv3",
+          "quantity": 14
+        }
+      ]
+    }
+  ]
+}

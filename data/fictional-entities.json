@@ -36,8 +36,9 @@
     },
     {
       "iso_code": "EMU",
-      "name": "Emutopia",
+      "name": "Sovereign Republic of Emutopia",
       "region": "Oceania",
+      "capital": "Emugrad",
       "is_fictional": 1,
       "json_data": "{}",
       "data_source": "Synthetic"

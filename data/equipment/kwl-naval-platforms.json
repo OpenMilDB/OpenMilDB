@@ -1,0 +1,104 @@
+{
+  "platforms": [
+    {
+      "id": "KWL-N-AORAKI-DDG",
+      "name": "Aoraki Class (KWL Kidd-class DDG)",
+      "category": "NAVAL",
+      "subcategory": "DESTROYER",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SNSND-------",
+      "specs": {
+        "displacement_tons": 9574,
+        "max_speed_knots": 33
+      },
+      "components": [
+        { "componentId": "COMP-AN-SPG-51", "quantity": 2 },
+        { "componentId": "COMP-MK-26-GMLS", "quantity": 2 },
+        { "componentId": "COMP-MK-45-5IN", "quantity": 2 }
+      ]
+    },
+    {
+      "id": "KWL-N-TUI-FFG",
+      "name": "Tūī Class (KWL Oliver Hazard Perry-class FFG)",
+      "category": "NAVAL",
+      "subcategory": "FRIGATE",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SNSNF-------",
+      "specs": {
+        "displacement_tons": 4100,
+        "max_speed_knots": 29
+      },
+      "components": [
+        { "componentId": "COMP-MK-13-GMLS", "quantity": 1 },
+        { "componentId": "COMP-MK-75-76MM", "quantity": 1 },
+        { "componentId": "COMP-HF-3-MISSILE", "quantity": 8 }
+      ]
+    },
+    {
+      "id": "KWL-N-KERERU-FFG",
+      "name": "Kererū Class (KWL La Fayette-class FFG)",
+      "category": "NAVAL",
+      "subcategory": "FRIGATE",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SNSNF-------",
+      "specs": {
+        "displacement_tons": 3600,
+        "max_speed_knots": 25
+      },
+      "components": [
+        { "componentId": "COMP-SEA-CHAPARRAL", "quantity": 1 },
+        { "componentId": "COMP-MK-75-76MM", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "KWL-N-WEKA-PGG",
+      "name": "Weka Class (KWL Tuo Chiang-class PGG)",
+      "category": "NAVAL",
+      "subcategory": "CORVETTE",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SNSNP-------",
+      "specs": {
+        "displacement_tons": 567,
+        "max_speed_knots": 40
+      },
+      "components": [
+        { "componentId": "COMP-HF-3-MISSILE", "quantity": 8 },
+        { "componentId": "COMP-HF-2-MISSILE", "quantity": 8 }
+      ]
+    },
+    {
+      "id": "KWL-N-AAV7A1",
+      "name": "AAV-7A1 RAM/RS (KWL Amphibious Vehicle)",
+      "category": "LAND_VEHICLE",
+      "subcategory": "AMPHIBIOUS_APC",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFGPUMAP-------",
+      "specs": {
+        "weight_tons": 29.1
+      }
+    },
+    {
+      "id": "KWL-N-KAIPARA-LST",
+      "name": "Kaipara Class (KWL Newport-class LST)",
+      "category": "NAVAL",
+      "subcategory": "AMPHIBIOUS_SHIP",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SNSL--------",
+      "specs": {
+        "displacement_tons": 8500
+      }
+    },
+    {
+      "id": "KWL-N-KEKENO-SS",
+      "name": "Kekeno Class (KWL Zwaardvis-class SS)",
+      "category": "NAVAL",
+      "subcategory": "SUBMARINE",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SNSS--------",
+      "specs": {
+        "displacement_tons": 2600,
+        "max_speed_knots": 20
+      }
+    }
+  ]
+}

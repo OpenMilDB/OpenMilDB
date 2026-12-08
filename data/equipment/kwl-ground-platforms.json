@@ -1,0 +1,76 @@
+{
+  "platforms": [
+    {
+      "id": "KWL-V-M1A2T-ABRAMS",
+      "name": "M1A2T Abrams (KWL M1A2 SEPv3)",
+      "category": "LAND_VEHICLE",
+      "subcategory": "MBT",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFGPUCG---A----",
+      "specs": {
+        "generation": "3.5",
+        "weight_tons": 73.6
+      },
+      "components": [
+        { "componentId": "COMP-M256-120MM", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "KWL-V-M60A3-PATTON",
+      "name": "M60A3 Patton (KWL Patton)",
+      "category": "LAND_VEHICLE",
+      "subcategory": "MBT",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFGPUCG---A----",
+      "specs": {
+        "generation": "2.0",
+        "weight_tons": 52.0
+      },
+      "components": [
+        { "componentId": "COMP-M68-105MM", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "KWL-V-CM-34-CLOUDLEOPARD",
+      "name": "CM-34 Cloud Leopard (KWL IFV)",
+      "category": "LAND_VEHICLE",
+      "subcategory": "IFV",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFGPUMIF-------",
+      "specs": {
+        "weight_tons": 22.0
+      },
+      "components": [
+        { "componentId": "COMP-MK44-30MM", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "KWL-V-CM-32-CLOUDLEOPARD",
+      "name": "CM-32 Cloud Leopard (KWL APC)",
+      "category": "LAND_VEHICLE",
+      "subcategory": "APC",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFGPUMAP-------",
+      "specs": {
+        "weight_tons": 22.0
+      },
+      "components": [
+        { "componentId": "COMP-M2-HB-50CAL", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "KWL-V-M109A6-PALADIN",
+      "name": "M109A6 Paladin (KWL SPH)",
+      "category": "LAND_VEHICLE",
+      "subcategory": "ARTILLERY",
+      "originCountryCode": "KWL",
+      "defaultSidc": "SFGPUCAH-------",
+      "specs": {
+        "weight_tons": 27.5
+      },
+      "components": [
+        { "componentId": "COMP-M284-155MM", "quantity": 1 }
+      ]
+    }
+  ]
+}

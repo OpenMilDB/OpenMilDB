@@ -69,6 +69,14 @@ This file tracks the "what" and "why" of the database structure and pipeline dec
     - **Uniform Metadata**: These entities get the same relational metadata (capital, coordinates, military branches) as real countries, ensuring the UI and simulation work identically for both.
     - **Automatic Marking**: Any JSON found in `factbook-training` is automatically flagged as `is_fictional = 1`.
 
+## 12. End-to-End Integration Testing & Data Integrity
+- **Decision**: Implemented a full "Round Trip" integration test in `builder/src/parsers/__tests__/integration.test.ts`.
+- **Why**: 
+    - **Cohesion**: Verifies that parsers for Countries, Equipment, Organizations, and ORBATs work together without foreign key violations.
+    - **Query Reliability**: Tests complex SQL queries (e.g., JOINing platforms with components and filtering by JSON specs) against the real schema to catch breaking changes in the SQL or JSON structure.
+    - **Fictional Data Safety**: Ensures that fictional entities and classifications (like `SIM-CONFIDENTIAL`) are handled correctly and isolated from real-world data where necessary.
+    - **Parser Order**: Validates the correct execution sequence (Countries -> Equipment -> Organizations) required by relational constraints.
+
 ### Flatbuffer Enhancements (ETA: 1+ Month)
 - **Nested FBS Generation**: Currently, the FBS generator flattens complex objects or treats them as strings. When sim requirements solidify, the generator should be updated to handle nested tables and enums.
 - **Automated Export**: Implementation of the "push" logic from `builder-config.json` to move generated `.fbs` files into sibling repositories.

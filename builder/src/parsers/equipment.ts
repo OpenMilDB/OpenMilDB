@@ -47,37 +47,10 @@ export function parseEquipment(db: Database.Database): void {
   let munitionCount = 0;
 
   const insertAll = db.transaction(() => {
+    // 0. Pre-process standalone Components to avoid FK issues later
     for (const file of files) {
       const filePath = path.join(EQUIPMENT_DIR, file);
       const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-
-      // 1. Handle Platforms (in an array or specifically keyed)
-      const platforms = Array.isArray(data) ? data : (data.platforms || []);
-      for (const item of platforms) {
-        insertPlatformStmt.run(
-          item.id,
-          item.name,
-          item.category,
-          item.subcategory || null,
-          item.originCountryCode ? item.originCountryCode.toUpperCase() : null,
-          item.defaultSidc || null,
-          item.imagePath || null,
-          item.dataSource || null,
-          item.dataLicense || null,
-          item.classification || 'UNCLASSIFIED',
-          item.caveats || null,
-          JSON.stringify(item.specs || {})
-        );
-        platformCount++;
-
-        if (Array.isArray(item.components)) {
-          for (const pc of item.components) {
-            insertPlatformCompStmt.run(item.id, pc.componentId, pc.quantity || 1);
-          }
-        }
-      }
-
-      // 2. Handle standalone Components
       const components = data.components || [];
       for (const comp of components) {
         insertComponentStmt.run(
@@ -92,6 +65,44 @@ export function parseEquipment(db: Database.Database): void {
         );
         componentCount++;
       }
+    }
+
+    for (const file of files) {
+      const filePath = path.join(EQUIPMENT_DIR, file);
+      const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+
+      // 1. Handle Platforms
+      const platforms = Array.isArray(data) ? data : (data.platforms || []);
+      for (const item of platforms) {
+        insertPlatformStmt.run(
+          item.id,
+          item.name,
+          item.category,
+          item.subcategory || null,
+          (item.origin_country_code || item.originCountryCode || null)?.toUpperCase(),
+          item.defaultSidc || item.default_sidc || null,
+          item.imagePath || item.image_path || null,
+          item.dataSource || item.data_source || null,
+          item.dataLicense || item.data_license || null,
+          item.classification || 'UNCLASSIFIED',
+          item.caveats || null,
+          JSON.stringify(item.specs || {})
+        );
+        platformCount++;
+
+        if (Array.isArray(item.components)) {
+          for (const pc of item.components) {
+            try {
+              insertPlatformCompStmt.run(item.id, pc.componentId, pc.quantity || 1);
+            } catch (e) {
+              console.error(`Error inserting component ${pc.componentId} for platform ${item.id}:`, e);
+              throw e;
+            }
+          }
+        }
+      }
+
+      // 2. Already handled pre-process
 
       // 3. Handle standalone Munitions
       const munitions = data.munitions || [];

@@ -1,6 +1,101 @@
 {
   "oobs": [
     {
+      "id": "OOB-KWL-AIR-DEFENSE",
+      "name": "Kiwiland Air Defense Command",
+      "iso_code": "KWL",
+      "units": [
+        {
+          "id": "UNIT-KWL-AD-GROUP-1",
+          "template_unit_id": "TUNIT-KWL-AD-GROUP-ROOT",
+          "name": "79th 'Sky Shield' Air Defense Group",
+          "sidc": "SFGP---------P"
+        },
+        {
+          "id": "UNIT-KWL-AD-BN-PATRIOT-1",
+          "parent_id": "UNIT-KWL-AD-GROUP-1",
+          "template_unit_id": "TUNIT-KWL-AD-BN-PATRIOT",
+          "name": "631st Strategic SAM Battalion",
+          "sidc": "SFGPE---------P"
+        },
+        {
+          "id": "UNIT-KWL-AD-BN-LONG-1",
+          "parent_id": "UNIT-KWL-AD-GROUP-1",
+          "template_unit_id": "TUNIT-KWL-AD-BN-LONG",
+          "name": "611th Strategic SAM Battalion",
+          "sidc": "SFGPE---------P"
+        },
+        {
+          "id": "UNIT-KWL-AD-BN-MED-1",
+          "parent_id": "UNIT-KWL-AD-GROUP-1",
+          "template_unit_id": "TUNIT-KWL-AD-BN-MED",
+          "name": "621st Tactical SAM Battalion",
+          "sidc": "SFGPE---------P"
+        }
+      ]
+    },
+    {
+      "id": "OOB-KWL-ARMY",
+      "name": "Kiwiland Army",
+      "iso_code": "KWL",
+      "units": [
+        {
+          "id": "UNIT-KWL-ARMY-ROOT",
+          "template_unit_id": "TUNIT-KWL-BRIGADE-ROOT",
+          "name": "6th 'Southern Cross' Combined Arms Brigade",
+          "sidc": "SFGPU---------P"
+        },
+        {
+          "id": "UNIT-KWL-ARMOR-BN-1",
+          "parent_id": "UNIT-KWL-ARMY-ROOT",
+          "template_unit_id": "TUNIT-KWL-ARMOR-BN",
+          "name": "1st 'Iron Kiwi' Armor Battalion",
+          "sidc": "SFGPUCG-------P"
+        },
+        {
+          "id": "UNIT-KWL-MECH-BN-1",
+          "parent_id": "UNIT-KWL-ARMY-ROOT",
+          "template_unit_id": "TUNIT-KWL-MECH-BN",
+          "name": "2nd 'Forest Ranger' Mechanized Battalion",
+          "sidc": "SFGPUMIF------P"
+        }
+      ]
+    },
+    {
+      "id": "OOB-KWL-NAVY",
+      "name": "Kiwiland Naval Service",
+      "iso_code": "KWL",
+      "units": [
+        {
+          "id": "UNIT-KWL-NAVY-ROOT",
+          "template_unit_id": "TUNIT-KWL-NAVY-ROOT",
+          "name": "Kiwiland Naval Service Command",
+          "sidc": "SNS---------P"
+        },
+        {
+          "id": "UNIT-KWL-FLOTILLA-1",
+          "parent_id": "UNIT-KWL-NAVY-ROOT",
+          "template_unit_id": "TUNIT-KWL-FLOTILLA-1",
+          "name": "124th 'Southern Alps' Destroyer Flotilla",
+          "sidc": "SNS---------P"
+        },
+        {
+          "id": "UNIT-KWL-FLOTILLA-2",
+          "parent_id": "UNIT-KWL-NAVY-ROOT",
+          "template_unit_id": "TUNIT-KWL-FLOTILLA-2",
+          "name": "146th 'Coastal Patrol' Frigate Flotilla",
+          "sidc": "SNS---------P"
+        },
+        {
+          "id": "UNIT-KWL-SUB-SQN-1",
+          "parent_id": "UNIT-KWL-NAVY-ROOT",
+          "template_unit_id": "TUNIT-KWL-SUB-SQN",
+          "name": "256th 'Deep Water' Submarine Squadron",
+          "sidc": "SNSS--------P"
+        }
+      ]
+    },
+    {
       "id": "OOB-KWL-AIR-FORCE",
       "name": "Kiwiland Tactical Air Command",
       "iso_code": "KWL",

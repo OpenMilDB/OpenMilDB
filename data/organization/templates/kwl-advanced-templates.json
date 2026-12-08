@@ -1,0 +1,90 @@
+{
+  "templates": [
+    {
+      "id": "TEMPLATE-KWL-MARINE-BRIGADE",
+      "name": "Kiwiland Marine Brigade",
+      "domain": "LAND",
+      "source": "SYNTHETIC",
+      "units": [
+        {
+          "id": "TUNIT-KWL-MARINE-BRIGADE-ROOT",
+          "name": "Marine Brigade",
+          "echelon": "BRIGADE",
+          "sidc": "SFGP----------P"
+        },
+        {
+          "id": "TUNIT-KWL-AMPHIB-BN",
+          "parent_id": "TUNIT-KWL-MARINE-BRIGADE-ROOT",
+          "name": "Amphibious Assault Battalion",
+          "echelon": "BATTALION",
+          "sidc": "SFGPUMAP------P",
+          "equipment": [
+            { "name": "AAV-7A1 RAM/RS", "quantity": 54, "equipment_id": "KWL-N-AAV7A1" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEMPLATE-KWL-ARMY-AVIATION",
+      "name": "Kiwiland Army Aviation Brigade",
+      "domain": "AIR",
+      "source": "SYNTHETIC",
+      "units": [
+        {
+          "id": "TUNIT-KWL-ARMY-AIR-ROOT",
+          "name": "Army Aviation Brigade",
+          "echelon": "BRIGADE",
+          "sidc": "SFAP----------P"
+        },
+        {
+          "id": "TUNIT-KWL-ATTACK-SQN-1",
+          "parent_id": "TUNIT-KWL-ARMY-AIR-ROOT",
+          "name": "Apache Attack Squadron",
+          "echelon": "SQUADRON",
+          "sidc": "SFAPMHA-------P",
+          "equipment": [
+            { "name": "AH-64E Apache Guardian", "quantity": 30, "equipment_id": "KWL-A-AH64E" }
+          ]
+        },
+        {
+          "id": "TUNIT-KWL-ATTACK-SQN-2",
+          "parent_id": "TUNIT-KWL-ARMY-AIR-ROOT",
+          "name": "SuperCobra Attack Squadron",
+          "echelon": "SQUADRON",
+          "sidc": "SFAPMHA-------P",
+          "equipment": [
+            { "name": "AH-1W SuperCobra", "quantity": 30, "equipment_id": "KWL-A-AH1W" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEMPLATE-KWL-ICEF-COMMAND",
+      "name": "Kiwiland ICEF Command",
+      "domain": "LAND",
+      "source": "SYNTHETIC",
+      "units": [
+        {
+          "id": "TUNIT-KWL-ICEF-ROOT",
+          "name": "Information Communication and Electronic Force",
+          "echelon": "COMMAND",
+          "sidc": "SFGP----------P"
+        },
+        {
+          "id": "TUNIT-KWL-EW-BN",
+          "parent_id": "TUNIT-KWL-ICEF-ROOT",
+          "name": "Electronic Warfare Battalion",
+          "echelon": "BATTALION",
+          "sidc": "SFGPEW--------P"
+        },
+        {
+          "id": "TUNIT-KWL-CYBER-BN",
+          "parent_id": "TUNIT-KWL-ICEF-ROOT",
+          "name": "Cyber Defense Battalion",
+          "echelon": "BATTALION",
+          "sidc": "SFGP----------P"
+        }
+      ]
+    }
+  ]
+}

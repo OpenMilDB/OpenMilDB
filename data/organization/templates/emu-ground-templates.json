@@ -1,0 +1,113 @@
+{
+  "templates": [
+    {
+      "id": "TEMPLATE-EMU-COMBINED-ARMS-BRIGADE-HEAVY",
+      "name": "Emutopian Heavy Combined Arms Brigade",
+      "domain": "LAND",
+      "source": "SYNTHETIC",
+      "units": [
+        {
+          "id": "TUNIT-EMU-BDE-ROOT",
+          "name": "Heavy Combined Arms Brigade",
+          "echelon": "BRIGADE",
+          "sidc": "SFGPU---------P"
+        },
+        {
+          "id": "TUNIT-EMU-BDE-HQ",
+          "parent_id": "TUNIT-EMU-BDE-ROOT",
+          "name": "Brigade HQ & Service Company",
+          "echelon": "COMPANY",
+          "sidc": "SFGPUS--------P"
+        },
+        {
+          "id": "TUNIT-EMU-CA-BN-1",
+          "parent_id": "TUNIT-EMU-BDE-ROOT",
+          "name": "Combined Arms Battalion (Heavy)",
+          "echelon": "BATTALION",
+          "sidc": "SFGPUCG-------P",
+          "equipment": [
+            { "name": "ET-99 Redback", "quantity": 40, "equipment_id": "EMU-V-ET-99-REDBACK" },
+            { "name": "EV-04 Dingo", "quantity": 40, "equipment_id": "EMU-V-EV-04-DINGO" }
+          ]
+        },
+        {
+          "id": "TUNIT-EMU-CA-BN-2",
+          "parent_id": "TUNIT-EMU-BDE-ROOT",
+          "name": "Combined Arms Battalion (Heavy)",
+          "echelon": "BATTALION",
+          "sidc": "SFGPUCG-------P",
+          "equipment": [
+            { "name": "ET-99 Redback", "quantity": 40, "equipment_id": "EMU-V-ET-99-REDBACK" },
+            { "name": "EV-04 Dingo", "quantity": 40, "equipment_id": "EMU-V-EV-04-DINGO" }
+          ]
+        },
+        {
+          "id": "TUNIT-EMU-ARTY-BN",
+          "parent_id": "TUNIT-EMU-BDE-ROOT",
+          "name": "Artillery Battalion",
+          "echelon": "BATTALION",
+          "sidc": "SFGPUCAH------P",
+          "equipment": [
+            { "name": "EA-05 Ironbark", "quantity": 18, "equipment_id": "EMU-V-EA-05-IRONBARK" }
+          ]
+        },
+        {
+          "id": "TUNIT-EMU-AD-BN",
+          "parent_id": "TUNIT-EMU-BDE-ROOT",
+          "name": "Air Defense Battalion",
+          "echelon": "BATTALION",
+          "sidc": "SFGPUCD-------P"
+        },
+        {
+          "id": "TUNIT-EMU-RECON-BN",
+          "parent_id": "TUNIT-EMU-BDE-ROOT",
+          "name": "Reconnaissance Battalion",
+          "echelon": "BATTALION",
+          "sidc": "SFGPUR--------P"
+        },
+        {
+          "id": "TUNIT-EMU-SUPPORT-BN",
+          "parent_id": "TUNIT-EMU-BDE-ROOT",
+          "name": "Service Support Battalion",
+          "echelon": "BATTALION",
+          "sidc": "SFGPUS--------P"
+        }
+      ]
+    },
+    {
+      "id": "TEMPLATE-EMU-CONTINENTAL-ARMY",
+      "name": "Emutopian Continental Army",
+      "domain": "LAND",
+      "source": "SYNTHETIC",
+      "units": [
+        {
+          "id": "TUNIT-EMU-ARMY-ROOT",
+          "name": "Continental Army",
+          "echelon": "CORPS",
+          "sidc": "SFGPU---------P"
+        },
+        {
+          "id": "TUNIT-EMU-ARMY-BDE-1",
+          "parent_id": "TUNIT-EMU-ARMY-ROOT",
+          "name": "1st Outback Combined Arms Brigade",
+          "echelon": "BRIGADE",
+          "template_id": "TEMPLATE-EMU-COMBINED-ARMS-BRIGADE-HEAVY"
+        },
+        {
+          "id": "TUNIT-EMU-ARMY-BDE-2",
+          "parent_id": "TUNIT-EMU-ARMY-ROOT",
+          "name": "2nd Outback Combined Arms Brigade",
+          "echelon": "BRIGADE",
+          "template_id": "TEMPLATE-EMU-COMBINED-ARMS-BRIGADE-HEAVY"
+        },
+        {
+          "id": "TUNIT-EMU-ARMY-ARTY-BDE",
+          "parent_id": "TUNIT-EMU-ARMY-ROOT",
+          "name": "Army Artillery Brigade",
+          "echelon": "BRIGADE",
+          "sidc": "SFGPUCA-------P"
+        }
+      ]
+    }
+  ]
+}
