@@ -1,3 +1,0 @@
-[submodule "external/factbook.json"]
-	path = external/factbook.json
-	url = git@github.com:OpenMilDB/factbook.json.git
