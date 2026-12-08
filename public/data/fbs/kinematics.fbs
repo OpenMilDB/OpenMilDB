@@ -1,0 +1,10 @@
+namespace OpenMil.Specs;
+
+table Kinematics {
+  max_range_km:float;
+  max_speed_mach:float;
+  maneuverability_g:float;
+  ceiling_m:float;
+}
+
+root_type Kinematics;

@@ -1,0 +1,8 @@
+namespace OpenMil.Specs;
+
+table Signatures {
+  radar:string;
+  infrared:string;
+}
+
+root_type Signatures;

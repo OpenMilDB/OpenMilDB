@@ -1,0 +1,11 @@
+namespace OpenMil.Specs;
+
+table Sensor {
+  rcs_1sqm_range_km:float;
+  prob_detect_base:float;
+  scan_rate_hz:float;
+  frequency_band:string;
+  agile:bool;
+}
+
+root_type Sensor;
