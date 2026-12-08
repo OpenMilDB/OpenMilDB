@@ -36,12 +36,18 @@ export function exportAssets(): void {
 
     if (target.types.includes('db')) {
       const dbSrc = path.join(distDir, 'openmil.db');
+      const schemaSrc = path.join(__dirname, '../../schema.sql');
+      const docSrc = path.join(__dirname, '../../../docs/DATABASE_SCHEMA.md');
+
       if (fs.existsSync(dbSrc)) {
-        // For Electron/Web, we often want the DB in the public folder or a specific assets dir
-        // The config path should point to the desired destination
         const dbDest = path.join(targetPath, 'openmil.db');
         fs.copyFileSync(dbSrc, dbDest);
         console.log(`    [DB] Copied openmil.db`);
+
+        // Also copy documentation and schema for transparency
+        fs.copyFileSync(schemaSrc, path.join(targetPath, 'schema.sql'));
+        fs.copyFileSync(docSrc, path.join(targetPath, 'DATABASE_SCHEMA.md'));
+        console.log(`    [DOCS] Copied schema.sql and DATABASE_SCHEMA.md`);
       }
     }
 
