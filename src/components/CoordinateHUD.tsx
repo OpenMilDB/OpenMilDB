@@ -28,32 +28,23 @@ export const CoordinateHUD: React.FC<CoordinateHUDProps> = ({
   };
 
   const getElevationColor = (elevation: number | null) => {
-    if (elevation === null) return '#888';
-    if (elevation < 0) return '#ff4d4d'; // Warning red for sub-sea or negative elevation
-    return '#0adb6b'; // Standard green
+    if (elevation === null) return 'var(--color-text-muted)';
+    if (elevation < 0) return 'var(--color-danger)';
+    return 'var(--color-hud-text)';
   };
 
   return (
     <div
+      className="hud-container"
       style={{
-        position: 'absolute',
-        bottom: 12,
-        left: 12,
-        zIndex: 90,
-        background: 'rgba(18, 18, 18, 0.65)',
-        backdropFilter: 'blur(4px)',
-        border: '1px solid rgba(0, 220, 130, 0.3)',
-        borderRadius: 4,
-        padding: '8px 12px',
-        color: '#0adb6b',
-        fontFamily: 'Consolas, Monaco, "Andale Mono", monospace',
-        fontSize: 12,
+        bottom: '12px',
+        left: '12px',
+        fontSize: 'var(--font-size-sm)',
         display: 'flex',
         flexDirection: 'column',
-        gap: 4,
-        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
-        minWidth: 280,
-        userSelect: 'none',
+        gap: 'var(--spacing-1)',
+        minWidth: '280px',
+        pointerEvents: 'auto',
       }}
     >
       {/* HUD Header Bar & Collapse Toggle */}
@@ -62,26 +53,24 @@ export const CoordinateHUD: React.FC<CoordinateHUDProps> = ({
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          borderBottom: isExpanded ? '1px solid rgba(0, 220, 130, 0.2)' : 'none',
-          paddingBottom: isExpanded ? 4 : 0,
-          marginBottom: isExpanded ? 2 : 0,
+          borderBottom: isExpanded ? '1px solid var(--color-hud-border)' : 'none',
+          paddingBottom: isExpanded ? 'var(--spacing-1)' : 0,
+          marginBottom: isExpanded ? '2px' : 0,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ color: '#888', fontSize: 10, letterSpacing: 1 }}>GRID (MGRS)</span>
-          <span style={{ color: '#fff', fontWeight: 'bold' }}>{coords.mgrsString}</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
+          <span className="readout-label" style={{ fontSize: 'var(--font-size-xs)' }}>GRID (MGRS)</span>
+          <span style={{ color: 'var(--color-text)', fontWeight: 'bold' }}>{coords.mgrsString}</span>
         </div>
         <button
           onClick={() => setIsExpanded((prev) => !prev)}
+          className="btn-ghost"
           style={{
-            background: 'transparent',
-            border: 'none',
-            color: '#0adb6b',
-            cursor: 'pointer',
-            fontSize: 12,
+            color: 'var(--color-hud-text)',
             padding: '0 2px',
-            marginLeft: 12,
+            marginLeft: 'var(--spacing-3)',
             lineHeight: 1,
+            fontSize: 'var(--font-size-sm)',
           }}
           title={isExpanded ? 'Hide HUD Details' : 'Show HUD Details'}
         >
@@ -93,20 +82,20 @@ export const CoordinateHUD: React.FC<CoordinateHUDProps> = ({
       {isExpanded && (
         <>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span style={{ color: '#888', fontSize: 10 }}>SOURCE</span>
-            <span style={{ color: '#00bfff', fontWeight: '500' }}>{activeBaseMapName}</span>
+            <span className="readout-label" style={{ fontSize: 'var(--font-size-xs)' }}>SOURCE</span>
+            <span style={{ color: 'var(--color-info)', fontWeight: '500' }}>{activeBaseMapName}</span>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span style={{ color: '#888', fontSize: 10 }}>LAT/LON</span>
-            <span style={{ color: '#e0e0e0' }}>
+            <span className="readout-label" style={{ fontSize: 'var(--font-size-xs)' }}>LAT/LON</span>
+            <span className="readout-value">
               {formatDegrees(coords.lat, 'N', 'S')} {formatDegrees(coords.lon, 'E', 'W')}
             </span>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span style={{ color: '#888', fontSize: 10 }}>DEC DEG</span>
-            <span style={{ color: '#e0e0e0' }}>
+            <span className="readout-label" style={{ fontSize: 'var(--font-size-xs)' }}>DEC DEG</span>
+            <span className="readout-value">
               {coords.lat !== null ? coords.lat.toFixed(6) : '--.------'},{' '}
               {coords.lon !== null ? coords.lon.toFixed(6) : '--.------'}
             </span>
@@ -116,13 +105,13 @@ export const CoordinateHUD: React.FC<CoordinateHUDProps> = ({
             style={{
               display: 'flex',
               justifyContent: 'space-between',
-              borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-              paddingTop: 4,
-              marginTop: 2,
+              borderTop: '1px solid var(--color-border)',
+              paddingTop: 'var(--spacing-1)',
+              marginTop: '2px',
             }}
           >
             <div>
-              <span style={{ color: '#888', fontSize: 10 }}>ELEV: </span>
+              <span className="readout-label" style={{ fontSize: 'var(--font-size-xs)' }}>ELEV: </span>
               <span
                 style={{
                   color: getElevationColor(coords.elevation),
@@ -133,12 +122,13 @@ export const CoordinateHUD: React.FC<CoordinateHUDProps> = ({
               </span>
             </div>
             <div>
-              <span style={{ color: '#888', fontSize: 10 }}>ALT (EYE): </span>
-              <span style={{ color: '#00bfff' }}>{formatMeters(coords.cameraAlt)}</span>
+              <span className="readout-label" style={{ fontSize: 'var(--font-size-xs)' }}>ALT (EYE): </span>
+              <span style={{ color: 'var(--color-info)' }}>{formatMeters(coords.cameraAlt)}</span>
             </div>
           </div>
         </>
       )}
     </div>
   );
+
 };

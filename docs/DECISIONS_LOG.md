@@ -50,6 +50,21 @@
     - **Bounded Depth Test**: Replaced `Number.POSITIVE_INFINITY` with `5,000,000` meters for `disableDepthTestDistance`. This allows icons to "cheat" depth testing at close ranges (preventing terrain flickering/clipping during tilt) while ensuring the globe correctly occludes them at planetary distances.
 - **Consequences**: Realistic icon rendering that respects both local terrain slopes and global horizon occlusion.
 
+
+### Semantic CSS Architecture and Design System
+
+- **Context**: The application previously relied on scattered inline styles and hardcoded color values, making theme management and UI consistency difficult. Third-party widgets (CesiumJS) also required manual styling overrides that often conflicted with app logic.
+- **Decision**: Implement a cohesive, production-ready CSS stylesheet using modern CSS features like `@layer` for cascade control and CSS custom properties for a single source of truth.
+- **Implementation**:
+    - **Global Stylesheet**: Created `src/styles/globals.css` with five explicit `@layer` sections (`reset`, `tokens`, `base`, `components`, `overrides`).
+    - **Design Tokens**: Defined semantic CSS variables on `:root` for colors (Tactical Dark theme), typography, spacing, and z-index layers.
+    - **Tactical Components**: Implemented reusable CSS classes for `.panel`, `.btn`, `.badge`, `.readout`, and `.hud-container`.
+    - **Cesium Overrides**: Scoped CesiumJS widget overrides inside the `overrides` layer to ensure consistent tactical appearance without `!important` bloat where avoidable.
+    - **Refactoring**: 
+        - Integrated `globals.css` into `src/main.tsx`.
+        - Refactored `src/components/CoordinateHUD.tsx` to remove hardcoded hex values and adopt the token system.
+- **Consequences**: Established a scalable foundation for UI development, simplified theme management, and improved code maintainability by decoupling style from component logic.
+
 ### Completed Milestones
 - Created `/shared` directory for domain logic and types.
 - Modularized Electron DB (`electron/db.ts`) and IPC (`electron/ipc.ts`).
@@ -63,6 +78,7 @@
 - Standardized SIDC affiliation parsing for both 20-digit (2525D) and 15-character (legacy) codes.
 - Implemented secure HTML rich text rendering in `FactbookPanel` with `DOMPurify`.
 - Implemented dynamic `FactbookPanel` with recursive JSON rendering and collapsible sections.
+- Implemented semantic CSS architecture with CSS Variables and Cascade Layers (`@layer`).
 
 ### Technical Notes
 - **Fallback Logic**: SQL `COALESCE(capital_lat, lat)` is used in the main process to ensure the renderer receives valid coordinates even if capital-specific data is missing.
@@ -70,6 +86,7 @@
 
 ### Project Status
 - **In Progress**: Refining ORBAT tree navigation and sidebar hierarchy.
+
 - **Next Steps**:
     - Implement `better-sqlite3` and `umzug` for production-grade database management.
     - Verify data ingestion coverage for fictional/training entities.
