@@ -1,11 +1,11 @@
 import { ipcMain } from 'electron';
-import { IPC_CHANNELS } from '@shared/constants/ipc.ts';
+import { IPC_CHANNELS } from '../shared/constants/ipc.ts';
 import { getDb } from './db.ts';
-import { 
+import type { 
   CountryCapital, 
   FactbookProfile, 
   OrbatUnit 
-} from '@shared/types/index.ts';
+} from '../shared/types/index.ts';
 
 /**
  * Registers all database-related IPC handlers for the main process.
