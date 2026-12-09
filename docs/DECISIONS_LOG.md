@@ -79,13 +79,28 @@
 - Implemented secure HTML rich text rendering in `FactbookPanel` with `DOMPurify`.
 - Implemented dynamic `FactbookPanel` with recursive JSON rendering and collapsible sections.
 - Implemented semantic CSS architecture with CSS Variables and Cascade Layers (`@layer`).
+### Unified ORBAT Tree Navigation
+
+- **Context**: The sidebar previously displayed a flat list of mock units, and country selection was separate from unit navigation. Complex military hierarchies were difficult to visualize and navigate.
+- **Decision**: Implement a single unified tree in the left sidebar organized by country and force group, with integrated search and expand/collapse controls.
+- **Implementation**:
+    - **Recursive Tree Component**: Developed `src/components/OrbatTreePanel.tsx` to handle nested military structures (Country -> Command -> Echelon -> Unit).
+    - **Dual Grouping Logic**: Supports both flat organization (via `higherFormation`) and deep hierarchical nesting (via `parentId`).
+    - **Compact UI**: Added a VS Code-style search bar and global "Expand All" / "Collapse All" controls.
+    - **Bi-directional Selection Sync**:
+        - Selecting a unit in the tree highlights it on the globe and opens the detail panel.
+        - Picking a unit or country on the globe automatically expands the tree to reveal and highlight the selected node.
+    - **Refactored Bottom Panel**: Removed redundant ORBAT listings from the bottom drawer, focusing it on scenario metadata and unit attributes.
+- **Consequences**: significantly streamlined navigation for multi-national ORBATs and established a scalable foundation for large-scale data visualization.
+
+
 
 ### Technical Notes
 - **Fallback Logic**: SQL `COALESCE(capital_lat, lat)` is used in the main process to ensure the renderer receives valid coordinates even if capital-specific data is missing.
 - **Type Safety**: IPC responses are now strictly typed via `@shared/types`.
 
 ### Project Status
-- **In Progress**: Refining ORBAT tree navigation and sidebar hierarchy.
+- **Completed**: Refined ORBAT tree navigation and sidebar hierarchy.
 
 - **Next Steps**:
     - Implement `better-sqlite3` and `umzug` for production-grade database management.

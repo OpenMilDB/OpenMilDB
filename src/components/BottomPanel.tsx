@@ -34,6 +34,56 @@ export const BottomPanel: React.FC<BottomPanelProps> = ({
     }
   };
 
+  const [activeOrbatId, setActiveOrbatId] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (orbatData && orbatData.length > 0 && !activeOrbatId) {
+      setActiveOrbatId(orbatData[0].id);
+    }
+  }, [orbatData, activeOrbatId]);
+
+  const renderOrbatContent = () => {
+    if (!orbatData || orbatData.length === 0) return <div style={{ color: '#888' }}>No ORBAT scenarios found.</div>;
+    
+    const selectedOrbat = orbatData.find(o => o.id === activeOrbatId) || orbatData[0];
+
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        {orbatData.length > 1 && (
+          <div style={{ display: 'flex', gap: '4px', marginBottom: '12px', borderBottom: '1px solid #333', overflowX: 'auto' }}>
+            {orbatData.map(o => (
+              <div 
+                key={o.id} 
+                onClick={() => setActiveOrbatId(o.id)}
+                style={{ 
+                  padding: '4px 12px', 
+                  cursor: 'pointer', 
+                  fontSize: '11px', 
+                  whiteSpace: 'nowrap',
+                  color: activeOrbatId === o.id ? '#fff' : '#888',
+                  borderBottom: activeOrbatId === o.id ? '2px solid #007acc' : '2px solid transparent'
+                }}
+              >
+                {o.name.toUpperCase()}
+              </div>
+            ))}
+          </div>
+        )}
+        
+        <div>
+          <h4 style={{ margin: '0 0 4px 0', color: '#fff' }}>{selectedOrbat.name}</h4>
+          <div style={{ fontSize: '12px', color: '#888', marginBottom: '12px' }}>
+            {selectedOrbat.classification} | Effective: {selectedOrbat.effectiveDate}
+          </div>
+          <div style={{ padding: '12px', background: 'rgba(255,255,255,0.03)', borderRadius: '4px', fontSize: '13px', border: '1px solid #333' }}>
+            <p style={{ margin: '0 0 8px 0' }}>This {orbatData.length > 1 ? 'scenario' : 'Order of Battle'} contains the command structure for {activeCountryCode}.</p>
+            <p style={{ margin: 0, color: '#888' }}>Select units in the left ORBAT tree to view specific details, historical records, and equipment readiness for this formation.</p>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const renderTabContent = () => {
     switch (activeTab) {
       case 'details':
@@ -66,19 +116,7 @@ export const BottomPanel: React.FC<BottomPanelProps> = ({
       case 'orbat':
         return (
           <div style={{ padding: '10px', color: '#ccc' }}>
-            {activeCountryCode ? (
-              orbatData && orbatData.length > 0 ? (
-                <div>
-                  <h4 style={{ margin: '0 0 10px 0', color: '#fff' }}>ORBAT Scenarios</h4>
-                  {orbatData.map((o) => (
-                    <div key={o.id} style={{ marginBottom: '8px', padding: '8px', background: '#222', borderRadius: '4px' }}>
-                      <div style={{ fontWeight: 'bold', color: '#fff' }}>{o.name}</div>
-                      <div style={{ fontSize: '12px', color: '#888' }}>{o.classification} | {o.effectiveDate}</div>
-                    </div>
-                  ))}
-                </div>
-              ) : <div style={{ color: '#888' }}>No ORBAT scenarios found.</div>
-            ) : <div style={{ fontStyle: 'italic', color: '#666' }}>No country selected.</div>}
+            {activeCountryCode ? renderOrbatContent() : <div style={{ fontStyle: 'italic', color: '#666' }}>No country selected.</div>}
           </div>
         );
       case 'logs':

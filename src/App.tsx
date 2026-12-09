@@ -14,6 +14,7 @@ import { LayerPicker } from './components/LayerPicker';
 import { Compass } from './components/Compass';
 import { CoordinateHUD } from './components/CoordinateHUD';
 import { BottomPanel } from './components/BottomPanel';
+import { OrbatTreePanel } from './components/OrbatTreePanel';
 import { getCesiumIonToken, getCartoApiKey } from './utils/keys';
 import { dbService } from './services/dbService';
 import { FactbookProfile } from '@shared/types';
@@ -118,15 +119,14 @@ export default function App() {
   return (
     <div ref={appRef} style={{ display: 'flex', height: '100vh', width: '100vw', flexDirection: 'column', backgroundColor: '#121212', overflow: 'hidden', userSelect: isResizingTree || isResizingTelemetry ? 'none' : 'auto' }}>
       <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
-        <div style={{ width: `${treeWidth}px`, flexShrink: 0, borderRight: '1px solid #333', padding: 15, background: '#1a1a1a', overflowY: 'auto' }}>
-          <h3 style={{ margin: '0 0 10px 0', fontSize: 14, color: '#888' }}>ORBAT TREE</h3>
-          <div style={{ fontSize: 13, color: '#aaa' }}>
-            {units.map((unit) => (
-              <div key={unit.id} onClick={() => handleUnitClick(unit.id)} style={{ marginBottom: 6, cursor: 'pointer', color: selectedUnitId === unit.id ? '#fff' : '#aaa', fontWeight: selectedUnitId === unit.id ? 'bold' : 'normal' }}>
-                • {unit.name} ({unit.higherFormation || 'UNASSIGNED'})
-              </div>
-            ))}
-          </div>
+        <div style={{ width: `${treeWidth}px`, flexShrink: 0, borderRight: '1px solid #333', padding: '15px 10px', background: '#1a1a1a', display: 'flex', flexDirection: 'column' }}>
+          <h3 style={{ margin: '0 0 10px 0', fontSize: 14, color: '#888', flexShrink: 0 }}>ORBAT TREE</h3>
+          <OrbatTreePanel 
+            units={units} 
+            selectedUnitId={selectedUnitId} 
+            onUnitClick={handleUnitClick}
+            onCountryClick={handleCountryClick}
+          />
         </div>
         <div onMouseDown={() => setIsResizingTree(true)} style={{ width: '6px', cursor: 'col-resize', backgroundColor: isResizingTree ? '#007acc' : '#222222', zIndex: 10 }} />
         <div style={{ flex: 1, position: 'relative', background: '#000', overflow: 'hidden' }}>
