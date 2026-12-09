@@ -1,7 +1,30 @@
+# Dependencies & Build Outputs
 node_modules/
 dist/
+dist-electron/
 release/
+build/
+.vite/
+
+# Lockfiles & Logs
 package-lock.json
+yarn.lock
+pnpm-lock.yaml
+*.log
+
+# Databases & Large Geospatial / OSINT Data Dumps
 *.sqlite
+*.sqlite3
 *.db
+*.db-wal
+*.db-shm
+*.geojson
+*.topojson
+*.shp
+*.csv
+
+# Heavy Static Assets (CesiumJS bundles, tiles, icons)
+public/cesium/
+public/Cesium/
 external/OpenMilData/external/media/
+
