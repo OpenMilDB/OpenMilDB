@@ -1,0 +1,3 @@
+[submodule "external/OpenMilData"]
+	path = external/OpenMilData
+	url = git@github.com:OpenMilDB/OpenMilData.git

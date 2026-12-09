@@ -3,7 +3,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import Database from 'better-sqlite3';
 
-const ORBATS_DIR = path.join(__dirname, '../../../data/orbats');
+const OPENMILDATA_ROOT = path.join(__dirname, '../../../../external/OpenMilData');
+const ORBATS_DIR = path.join(OPENMILDATA_ROOT, 'data/orbats');
 
 export function parseOrbats(db: Database.Database): void {
   if (!fs.existsSync(ORBATS_DIR)) {
@@ -34,7 +35,13 @@ export function parseOrbats(db: Database.Database): void {
   const insertAll = db.transaction(() => {
     for (const file of files) {
       const filePath = path.join(ORBATS_DIR, file);
-      const scenario = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      let scenario;
+      try {
+        scenario = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      } catch (e) {
+        console.error(`❌ Failed to parse ORBAT JSON at ${filePath}:`, e);
+        continue;
+      }
 
       const orbatId = scenario.orbatId || path.basename(file, '.json');
 
