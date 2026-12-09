@@ -14,6 +14,19 @@
 
 
 
+
+### 2026-12-09
+### Factbook UI/UX Polishing
+
+- **Context**: The initial `FactbookPanel` used a simple vertical stack for all JSON data, leading to excessive scrolling and poor scannability for high-density intelligence data.
+- **Decision**: Redesign the rendering logic to support a multi-column "intelligence dossier" layout.
+- **Implementation**:
+    - **Two-Column Rows**: Rendered level-2 fields as horizontal rows with fixed 200px labels and subtle dividers.
+    - **Inline Metrics**: Developed a heuristic to detect "metric-like" objects (short key-value pairs) and render them as compact inline pills instead of nested lists.
+    - **Typography**: Constrained narrative text to `75ch` max-width and increased line-height to 1.5 for better legibility.
+    - **Scroll Refinement**: Added 32px bottom padding to the scrollable container to prevent content clipping.
+- **Consequences**: significantly improved data density and scannability, making the interface feel like a professional intelligence tool.
+
 ### Completed Milestones
 - Created `/shared` directory for domain logic and types.
 - Modularized Electron DB (`electron/db.ts`) and IPC (`electron/ipc.ts`).
