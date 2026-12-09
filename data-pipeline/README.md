@@ -1,71 +1,62 @@
 # OpenMil Data Pipeline
 
-A tactical data pipeline and SQLite compiler for the OpenMil project. This repository aggregates data from various open sources (World Factbook, equipment catalogs, and ORBATS) into a unified SQLite database.
+A tactical data engineering pipeline and SQLite compiler. This system aggregates OSINT data (World Factbook, high-fidelity equipment catalogs, and ORBATS) into a unified, relational SQLite database for the OpenMilDB application and simulation engines.
 
-## Data Sources
+## 🗄 Data Sources (SSOT)
 
-The project aggregates data from several open sources:
+The pipeline treats the following as the Single Source of Truth:
 
-- **World Factbook**: The country profile data is located in `external/factbook.json`. This is a fork of the [factbook/factbook.json](https://github.com/factbook/factbook.json) repository, which provides the CIA World Factbook in structured JSON format. 
-  - **License**: [CC0 1.0 Universal (Public Domain)](https://creativecommons.org/publicdomain/zero/1.0/) - No Rights Reserved.
-- **Equipment Catalogs**: Located in `data/equipment/`.
-- **ORBATS**: Located in `data/orbats/`.
+- **OpenMilData (Submodule)**: Located in `external/OpenMilData/`.
+  - `data/factbook/`: Geopolitical country metrics.
+  - `data/equipment/`: Relational hardware catalog (platforms, sensors, munitions).
+  - `data/orbats/`: Scenario deployments and command hierarchies.
+  - `data/organization/`: Tables of Organization and Equipment (TOE) templates.
+  - `sources/`: Raw reference materials (PDFs).
 
-## Prerequisites
+## 🛠 Commands
 
-- **Node.js**: Version 20.x or higher recommended.
-- **npm**: Version 10.x or higher.
-- **Git**: For cloning and managing submodules.
-
-## Setup Instructions
-
-### 1. Clone the Repository
+### Build & Process
 ```bash
-git clone <repository-url>
-cd open-mil-data
-```
-
-### 2. Initialize Submodules
-The data sources are maintained as Git submodules. You must initialize them to populate the `external/` directory:
-```bash
-git submodule update --init --recursive
-```
-
-### 3. Install Dependencies
-```bash
-npm install
-```
-
-## Running the Project
-
-### Build the Database
-To process the raw JSON/Markdown data and generate the `openmil.db` SQLite database:
-```bash
+# Build the SQLite database (dist/openmil.db)
 npm run build:db
-```
 
-### Run Tests
-The project uses `vitest` for integration testing of the parsers and utilities:
-```bash
-npm test
-```
-
-### Validate Schemas
-To ensure all source data matches the expected formats:
-```bash
+# Run schema validation against source JSON
 npm run validate
 ```
 
-## Project Structure
+### Development & Testing
+```bash
+# Run Vitest integration tests (Parsers, Hierarchy, Round-Trip)
+npm test
 
-- `builder/`: The core TypeScript build pipeline.
-  - `src/parsers/`: Individual logic for Factbook, Equipment, etc.
-  - `src/utils/`: Geographic and ISO mapping utilities.
-- `data/`: Local data overrides (Equipment and ORBATS).
-- `external/`: Raw data sources (Factbook JSON, Country Profiles).
-- `schemas/`: JSON Schema definitions for data validation.
+# Generate Flatbuffer schemas for simulation engine
+# (Currently part of build:db)
+```
 
-## Troubleshooting
+## 🏗 Pipeline Architecture
 
-- **Native Modules**: If `better-sqlite3` fails to install, ensure you have build tools installed (`xcode-select --install` on macOS or `build-essential` on Linux).
-- **Missing Data**: If the build skips Factbook import, double-check that `external/factbook.json` is not empty (see Submodules section).
+### 1. Ingestion & Parsing
+The pipeline uses specialized TypeScript parsers (`builder/src/parsers/`) to ingest heterogeneous JSON data. It enforces relational integrity (Foreign Keys) across countries, equipment, and units during the load process.
+
+### 2. Validation
+All incoming data is validated against the JSON schemas in `external/OpenMilData/schemas/` using `ajv`. This ensures strict adherence to the technical specification before data reaches the database.
+
+### 3. Round-Trip Serialization
+To support editing, the pipeline includes deterministic serialization logic (`builder/src/utils/serialization.ts`). This ensures that database records exported back to the SSOT JSON files maintain consistent formatting and key ordering for clean Git diffs.
+
+### 4. Flatbuffer Generation
+The pipeline automatically generates `.fbs` schema files from the JSON definitions, providing a binary contract for external simulation engines (like `d-mdow`).
+
+## 📁 Project Structure
+
+- `builder/`: Core TypeScript source for the pipeline.
+  - `src/parsers/`: Logic for Factbook, Equipment, Organizations, and ORBATS.
+  - `src/generators/`: Flatbuffer and schema generation.
+  - `src/utils/`: Deterministic serialization, coordinate logic, and ISO resolution.
+- `scripts/`: Python utility scripts (e.g., ODIN data fetchers).
+- `dist/`: Output directory for `openmil.db` and generated schemas.
+
+## 🔧 Troubleshooting
+
+- **Native Modules**: `better-sqlite3` requires local build tools (`xcode-select --install` on macOS).
+- **Submodule Data**: If parsers skip files, ensure submodules are initialized: `git submodule update --init --recursive`.

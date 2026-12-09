@@ -37,7 +37,7 @@ export function exportAssets(): void {
     if (target.types.includes('db')) {
       const dbSrc = path.join(distDir, 'openmil.db');
       const schemaSrc = path.join(__dirname, '../../schema.sql');
-      const docSrc = path.join(__dirname, '../../../docs/DATABASE_SCHEMA.md');
+      const docSrc = path.join(__dirname, '../../../../docs/design/data-pipeline/DATABASE_SCHEMA.md');
 
       if (fs.existsSync(dbSrc)) {
         const dbDest = path.join(targetPath, 'openmil.db');

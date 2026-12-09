@@ -2,7 +2,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
-const DIST_MEDIA_DIR = path.join(__dirname, '../../dist/media');
+const DIST_MEDIA_DIR = path.join(__dirname, '../../../dist/media');
 
 export function syncMediaAssets(): void {
   const flagsOutputDir = path.join(DIST_MEDIA_DIR, 'flags');

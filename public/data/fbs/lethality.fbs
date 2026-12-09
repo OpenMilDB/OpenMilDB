@@ -1,9 +1,0 @@
-namespace OpenMil.Specs;
-
-table Lethality {
-  warhead_type:string;
-  explosive_weight_kg:float;
-  fusing:string;
-}
-
-root_type Lethality;

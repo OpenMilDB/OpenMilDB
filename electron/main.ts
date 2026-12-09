@@ -1,8 +1,24 @@
-import { app, BrowserWindow } from 'electron';
+import { app, BrowserWindow, ipcMain } from 'electron';
 import * as path from 'path';
+import Database from 'better-sqlite3';
 
 // Memory pointer tracking the open window to stop Vite HMR from spawning duplicates
 let mainWindow: BrowserWindow | null = null;
+let db: Database.Database | null = null;
+
+const DB_PATH = process.env.VITE_DEV_SERVER_URL 
+  ? path.join(__dirname, '../data-pipeline/dist/openmil.db')
+  : path.join(import.meta.dirname, '../dist/openmil.db');
+
+function initDb() {
+  try {
+    db = new Database(DB_PATH, { verbose: console.log });
+    db.pragma('journal_mode = WAL');
+    console.log(`✔ Database connected at: ${DB_PATH}`);
+  } catch (err) {
+    console.error('❌ Failed to connect to database:', err);
+  }
+}
 
 function createWindow() {
   // If an application window instance already exists in memory scope, focus it and abort
@@ -50,7 +66,10 @@ function createWindow() {
 }
 
 // Electron engine launch hook setup orchestration
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  initDb();
+  createWindow();
+});
 
 // Quit immediately when all windows are closed across all operating systems (including macOS)
 app.on('window-all-closed', () => {
