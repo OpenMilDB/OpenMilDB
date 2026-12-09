@@ -82,16 +82,33 @@ describe('Emutopia End-to-End Validation', () => {
 
     // 5. Cross-Table Join: Get all MBTs assigned to Emutopian units via their templates
     const unitTanks = db.prepare(`
+      WITH RECURSIVE 
+      -- 1. All units in the OOB
+      all_oob_units AS (
+        SELECT id, name, template_unit_id, parent_id
+        FROM oob_units
+        WHERE oob_id = 'ORBAT-EMU-NORTHERN-THEATER'
+      ),
+      -- 2. Expand templates recursively
+      expanded_toe(oob_unit_id, oob_unit_name, toe_unit_id) AS (
+        -- Base case: The template unit directly assigned to the OOB unit
+        SELECT id, name, template_unit_id
+        FROM all_oob_units
+        WHERE template_unit_id IS NOT NULL
+        UNION ALL
+        -- Recursive case: Children of template units
+        SELECT et.oob_unit_id, et.oob_unit_name, tu.id
+        FROM expanded_toe et
+        JOIN toe_units tu ON tu.parent_id = et.toe_unit_id
+      )
       SELECT 
-        ou.name as unit_name,
+        et.oob_unit_name as unit_name,
         e.name as tank_model,
         te.quantity
-      FROM oob_units ou
-      JOIN toe_units tu ON ou.template_unit_id = tu.id
-      JOIN toe_equipment te ON tu.id = te.toe_unit_id
+      FROM expanded_toe et
+      JOIN toe_equipment te ON et.toe_unit_id = te.toe_unit_id
       JOIN equipment e ON te.equipment_id = e.id
-      WHERE ou.oob_id = 'ORBAT-EMU-NORTHERN-THEATER'
-        AND e.subcategory = 'TANK'
+      WHERE e.subcategory = 'TANK'
     `).all() as any[];
 
     expect(unitTanks).toContainEqual(expect.objectContaining({

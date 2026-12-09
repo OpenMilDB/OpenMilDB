@@ -31,7 +31,7 @@ describe('Training Data Integration', () => {
     const emu = db.prepare('SELECT * FROM countries WHERE iso_code = ?').get('EMU') as any;
     expect(emu).toBeDefined();
     expect(emu.name).toBe('Emutopia');
-    expect(emu.capital).toBe('Canberra');
+    expect(emu.capital).toBe('Emugrad');
     expect(emu.is_fictional).toBe(1);
   });
 

@@ -3,8 +3,9 @@ import * as fs from 'fs';
 import * as path from 'path';
 import Database from 'better-sqlite3';
 
-const TEMPLATES_DIR = path.join(__dirname, '../../../data/organization/templates');
-const OOBS_DIR = path.join(__dirname, '../../../data/organization/oobs');
+const OPENMILDATA_ROOT = path.join(__dirname, '../../../../external/OpenMilData');
+const TEMPLATES_DIR = path.join(OPENMILDATA_ROOT, 'data/organization/templates');
+const OOBS_DIR = path.join(OPENMILDATA_ROOT, 'data/organization/oobs');
 
 // --- ODIN Types ---
 

@@ -3,7 +3,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import Database from 'better-sqlite3';
 
-const EQUIPMENT_DIR = path.join(__dirname, '../../../data/equipment');
+const OPENMILDATA_ROOT = path.join(__dirname, '../../../../external/OpenMilData');
+const EQUIPMENT_DIR = path.join(OPENMILDATA_ROOT, 'data/equipment');
 
 export function parseEquipment(db: Database.Database): void {
   if (!fs.existsSync(EQUIPMENT_DIR)) {

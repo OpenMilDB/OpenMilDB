@@ -118,3 +118,32 @@ sequenceDiagram
 | **`IPC: db:getOrbatTree`** | Electron Bridge | JSON Tree / Adjacency | Populates the sidebar ORBAT tree and renders unit SIDC icons on the globe |
 | **`GET /api/v1/orbat`** | HTTP / Fastify | ORBAT Mapper JSON | Exposes ORBAT tree structure to external systems using standard format |
 | **`GET /api/v1/factbook`** | HTTP / Fastify | OpenFactBook JSON | Exposes geopolitical metrics by ISO 3166-1 alpha-3 code |
+
+---
+
+## 5. Data Integrity & Lifecycle (SSOT Strategy)
+
+The application follows a **Round-Trip Architecture** to ensure that data can be viewed and edited in a high-performance GUI while maintaining a transparent, version-controlled Single Source of Truth.
+
+### 5.1 Single Source of Truth (SSOT)
+The canonical data records are the structured JSON files stored within the `external/OpenMilData` git submodule. This includes:
+- **Factbook**: Geopolitical metrics and national profiles.
+- **Organization**: Tables of Organization and Equipment (TOE) templates.
+- **ORBATs**: Specific scenario deployments and command hierarchies.
+- **Equipment**: Platform specs, munitions, and components.
+
+### 5.2 The SQLite Cache Layer
+The `openmil.db` SQLite database (managed by `better-sqlite3` in the Electron Main process) acts as a **high-performance query cache**. 
+- **Performance**: Provides instant spatial and hierarchical queries that would be computationally expensive to perform across hundreds of raw JSON files.
+- **Relational Integrity**: Enforces Foreign Key constraints between units, equipment, and countries.
+- **Resilience**: If the database is corrupted or lost, it can be fully reconstructed by re-running the `data-pipeline` against the JSON source files.
+
+### 5.3 Bi-directional Synchronization
+To support editing, the system implements a "Flush-to-Disk" workflow:
+1.  **GUI Edit**: User modifies a record (e.g., changing a unit's location or equipment quantity) in the React frontend.
+2.  **Atomic Write**: The Electron Main process updates the corresponding row in the SQLite database.
+3.  **JSON Export**: The application invokes the `data-pipeline` logic to serialize the updated database state back into the specific JSON file in the `OpenMilData` submodule.
+4.  **Deterministic Serialization**: The exporter uses consistent key-ordering and pretty-printing to ensure that Git diffs only reflect actual data changes, allowing the submodule to be committed and pushed back to the upstream repository.
+
+### 5.4 Separation of Concerns
+The **`data-pipeline`** resides at the top level of the repository, outside of `/src`. This keeps data engineering dependencies (like complex parsers and schema validators) separate from the application runtime, ensuring a smaller, more stable distribution binary while allowing the app to call into the pipeline logic during sync operations.

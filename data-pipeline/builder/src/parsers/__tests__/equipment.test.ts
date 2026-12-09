@@ -14,8 +14,10 @@ describe('Equipment Parser', () => {
     const schemaSql = fs.readFileSync(SCHEMA_PATH, 'utf8');
     db.exec(schemaSql);
     
-    // Seed a country so foreign key constraints pass
-    db.prepare("INSERT INTO countries (iso_code, name, json_data) VALUES ('USA', 'United States', '{}')").run();
+    // Seed countries so foreign key constraints pass
+    db.prepare('INSERT INTO countries (iso_code, name, json_data) VALUES (?, ?, ?)').run('USA', 'United States', '{}');
+    db.prepare('INSERT INTO countries (iso_code, name, json_data) VALUES (?, ?, ?)').run('EMU', 'Emutopia', '{}');
+    db.prepare('INSERT INTO countries (iso_code, name, json_data) VALUES (?, ?, ?)').run('KWL', 'Kiwiland', '{}');
   });
 
   afterEach(() => {
@@ -79,9 +81,9 @@ describe('Equipment Parser', () => {
       VALUES (?, ?, ?, ?, ?)
     `);
 
-    // This should fail because 'RUS' is not in countries table
+    // This should fail because 'XYZ' is not in countries table
     expect(() => {
-      insertPlatform.run('RUS-T90', 'T-90', 'LAND_VEHICLE', 'RUS', '{}');
+      insertPlatform.run('XYZ-T90', 'T-90', 'LAND_VEHICLE', 'XYZ', '{}');
     }).toThrow();
   });
 });

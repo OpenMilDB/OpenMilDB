@@ -8,7 +8,8 @@ import * as path from 'path';
  * Generates .fbs files based on the JSON schemas in data/schemas/.
  */
 
-const SCHEMAS_DIR = path.join(__dirname, '../../../data/schemas');
+const OPENMILDATA_ROOT = path.join(__dirname, '../../../../external/OpenMilData');
+const SCHEMAS_DIR = path.join(OPENMILDATA_ROOT, 'schemas');
 const OUTPUT_DIR = path.join(__dirname, '../../../dist/schemas/fbs');
 
 export function generateFlatbufferSchemas(): void {

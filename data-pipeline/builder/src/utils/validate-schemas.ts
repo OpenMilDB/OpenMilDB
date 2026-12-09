@@ -5,18 +5,37 @@ import * as path from 'path';
 
 const ajv = new Ajv({ allErrors: true });
 
-const SCHEMAS_DIR = path.join(__dirname, '../../../data/schemas');
+const OPENMILDATA_ROOT = path.join(__dirname, '../../../../external/OpenMilData');
+const SCHEMAS_DIR = path.join(OPENMILDATA_ROOT, 'schemas');
 
 let schemas: Record<string, ValidateFunction> = {};
 
 function loadSchemas() {
   if (Object.keys(schemas).length > 0) return;
   
+  if (!fs.existsSync(SCHEMAS_DIR)) {
+    console.warn(`⚠ Schemas directory not found at ${SCHEMAS_DIR}. Skipping validation.`);
+    return;
+  }
+  
   const schemaFiles = fs.readdirSync(SCHEMAS_DIR).filter(f => f.endsWith('.schema.json'));
+  const schemaObjects: any[] = [];
+  
+  // First pass: load all schema objects
+  for (const file of schemaFiles) {
+    const schemaContent = JSON.parse(fs.readFileSync(path.join(SCHEMAS_DIR, file), 'utf8'));
+    // Use the exact filename as the ID so references like "common.schema.json#/..." work
+    schemaContent.$id = file;
+    schemaObjects.push(schemaContent);
+  }
+  
+  // Add all schemas to ajv so they can reference each other
+  ajv.addSchema(schemaObjects);
+
+  // Second pass: compile them into the schemas record
   for (const file of schemaFiles) {
     const schemaName = file.replace('.schema.json', '');
-    const schemaContent = JSON.parse(fs.readFileSync(path.join(SCHEMAS_DIR, file), 'utf8'));
-    schemas[schemaName] = ajv.compile(schemaContent);
+    schemas[schemaName] = ajv.getSchema(file)!;
   }
 }
 
@@ -32,7 +51,11 @@ export function validateAgainstSchema(schemaName: string, data: any): { valid: b
 
 export function validateData() {
   loadSchemas();
-  const EQUIPMENT_DIR = path.join(__dirname, '../../../data/equipment');
+  const EQUIPMENT_DIR = path.join(OPENMILDATA_ROOT, 'data/equipment');
+  if (!fs.existsSync(EQUIPMENT_DIR)) {
+    console.warn(`⚠ Equipment directory not found at ${EQUIPMENT_DIR}. Skipping data validation.`);
+    return;
+  }
   const dataFiles = fs.readdirSync(EQUIPMENT_DIR).filter(f => f.endsWith('.json'));
   
   let totalErrors = 0;

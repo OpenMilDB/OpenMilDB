@@ -5,10 +5,11 @@ import Database from 'better-sqlite3';
 import { resolveIso3 } from '../utils/iso.js';
 import { parseFactbookCoordinates } from '../utils/coordinates.js';
 
-const EXTERNAL_DIR = path.join(__dirname, '../../../external');
-const FACTBOOK_ROOT = path.join(EXTERNAL_DIR, 'factbook.json');
-const TRAINING_ROOT = path.join(__dirname, '../../../data/factbook-training');
-const PROFILES_ROOT = path.join(EXTERNAL_DIR, 'country-profiles');
+const OPENMILDATA_ROOT = path.join(__dirname, '../../../../external/OpenMilData');
+const FACTBOOK_ROOT = path.join(OPENMILDATA_ROOT, 'external/factbook.json');
+const TRAINING_ROOT = path.join(OPENMILDATA_ROOT, 'data/factbook-training');
+const PROFILES_ROOT = path.join(OPENMILDATA_ROOT, 'data/country-profiles');
+const FICTIONAL_PATH = path.join(OPENMILDATA_ROOT, 'data/fictional-entities.json');
 
 const IGNORED_JSON_FILES = new Set([
   'package.json',
@@ -95,7 +96,6 @@ function parseMarkdownMetadata(mdContent: string): {
 
 export function parseFactbook(db: Database.Database): void {
   // 0. Import Fictional Entities
-  const FICTIONAL_PATH = path.join(__dirname, '../../../data/fictional-entities.json');
   if (fs.existsSync(FICTIONAL_PATH)) {
     const fictionalData = JSON.parse(fs.readFileSync(FICTIONAL_PATH, 'utf8'));
     const insertFictional = db.prepare(`
