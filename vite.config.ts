@@ -1,5 +1,6 @@
 import { defineConfig, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { viteStaticCopy } from 'vite-plugin-static-copy';
 import path from 'path';
 import fs from 'fs';
 
@@ -33,7 +34,18 @@ function serveCesiumStaticDev(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), serveCesiumStaticDev()],
+  plugins: [
+    react(),
+    serveCesiumStaticDev(),
+    viteStaticCopy({
+      targets: [
+        {
+          src: 'external/OpenMilData/external/media/flags/*.png',
+          dest: 'media/flags'
+        }
+      ]
+    })
+  ],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),

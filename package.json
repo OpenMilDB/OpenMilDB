@@ -82,6 +82,10 @@
       {
         "from": "node_modules/cesium/Build/Cesium/Cesium.js",
         "to": "dist/cesiumStatic/Cesium.js"
+      },
+      {
+        "from": "external/OpenMilData/external/media/flags",
+        "to": "dist/media/flags"
       }
     ],
     "mac": {
