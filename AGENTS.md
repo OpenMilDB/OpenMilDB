@@ -68,3 +68,24 @@ ISO 3166-1 alpha-3 (`USA`, `UKR`) is the join key between ORBAT command nodes an
 - Embedded Fastify serves the read routes above. The sidebar may also query SQLite through the IPC channels. The renderer does not open the database file.
 
 Unit trees live in relational tables and are exported as nested ORBAT Mapper `subordinates` only at the API boundary.
+
+
+## Current Status & Next Steps
+
+### State (Updated 12/8/2026)
+- **Done**:
+    - Created `/shared` directory for domain logic and types.
+    - Modularized Electron DB (`electron/db.ts`) and IPC (`electron/ipc.ts`).
+    - Implemented geographic fallback: `displayLat/Lon` prioritizing Capital City coordinates over Country Centroids.
+    - Established `dbService.ts` for typed renderer-to-main communication.
+    - Achieved 100% pass rate on IPC and Capital data unit tests.
+    - Staged and committed `.clineignore`.
+- **In Progress**: 
+    - Preparing Cesium renderer to utilize `displayLat/Lon` for national flag billboards.
+- **Next**:
+    - Implement flag billboard rendering in `src/hooks/useMapLayers.ts`.
+    - Verify data ingestion coverage for fictional/training entities.
+
+### Technical Notes
+- **Fallback Logic**: SQL `COALESCE(capital_lat, lat)` is used in the main process to ensure the renderer receives valid coordinates even if capital-specific data is missing.
+- **Type Safety**: IPC responses are now strictly typed via `@shared/types`.

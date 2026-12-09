@@ -41,17 +41,3 @@ export const dbService = {
     return window.electron.ipcRenderer.invoke(IPC_CHANNELS.GET_ORBAT_TREE, orbatId);
   }
 };
-
-// Global type augmentation for the Electron bridge
-declare global {
-  interface Window {
-    electron: {
-      ipcRenderer: {
-        invoke: (channel: string, ...args: any[]) => Promise<any>;
-        on: (channel: string, listener: (event: any, ...args: any[]) => void) => void;
-        send: (channel: string, ...args: any[]) => void;
-        removeListener: (channel: string, listener: (event: any, ...args: any[]) => void) => void;
-      };
-    };
-  }
-}

@@ -4,3 +4,4 @@ release/
 package-lock.json
 *.sqlite
 *.db
+external/OpenMilData/external/media/

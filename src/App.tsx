@@ -7,6 +7,8 @@ import { useMapLayers } from './hooks/useMapLayers';
 import { useMapTerrain } from './hooks/useMapTerrain';
 import { useCoordinateTracker } from './hooks/useCoordinateTracker';
 import { useSymbolLayer } from './hooks/useSymbolLayer';
+import { useCapitalLayer } from './hooks/useCapitalLayer';
+
 import { LayerPicker } from './components/LayerPicker';
 import { Compass } from './components/Compass';
 import { CoordinateHUD } from './components/CoordinateHUD';
@@ -47,6 +49,8 @@ export default function App() {
   // Sync Layers, Terrain & Tactical Symbols
   useMapLayers(viewer, isReady, activeBaseMapId, overlays);
   useMapTerrain(viewer, isReady, terrainEnabled, sunlightEnabled, hillshadingEnabled);
+  useCapitalLayer(viewer, isReady);
+
   useSymbolLayer(viewer, isReady, units);
 
   // Helper to find display name of active provider
