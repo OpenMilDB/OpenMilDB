@@ -1,6 +1,7 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
 import * as path from 'path';
 import { initDb, closeDb } from './db.ts';
+import { registerIpcHandlers } from './ipc.ts';
 
 // Memory pointer tracking the open window to stop Vite HMR from spawning duplicates
 let mainWindow: BrowserWindow | null = null;
@@ -53,6 +54,7 @@ function createWindow() {
 // Electron engine launch hook setup orchestration
 app.whenReady().then(() => {
   initDb();
+  registerIpcHandlers();
   createWindow();
 });
 

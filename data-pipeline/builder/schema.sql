@@ -8,9 +8,11 @@ CREATE TABLE IF NOT EXISTS countries (
     iso_code TEXT PRIMARY KEY,                 -- ISO-3 Code e.g., 'USA', 'UKR', 'CHN'
     name TEXT NOT NULL,                        -- Official country name
     region TEXT,                               -- Region e.g., 'Europe', 'East Asia'
-    capital TEXT,                              -- Capital city
-    lat REAL,                                  -- Latitude centroid for flag pin
-    lon REAL,                                  -- Longitude centroid for flag pin
+    capital TEXT,                              -- Capital city name
+    capital_lat REAL,                          -- Latitude of the capital city
+    capital_lon REAL,                          -- Longitude of the capital city
+    lat REAL,                                  -- Latitude centroid of the country
+    lon REAL,                                  -- Longitude centroid of the country
     flag_path TEXT,                            -- Local path e.g. 'media/flags/usa.png'
     is_fictional INTEGER DEFAULT 0,            -- 1 for training/fictional entities, 0 for real nations
     
@@ -31,6 +33,7 @@ CREATE TABLE IF NOT EXISTS countries (
 
 -- Index for instant spatial radius lookups
 CREATE INDEX IF NOT EXISTS idx_countries_coords ON countries(lat, lon);
+CREATE INDEX IF NOT EXISTS idx_countries_capital_coords ON countries(capital_lat, capital_lon);
 
 
 -- 2. Hardware Catalog (Platforms)

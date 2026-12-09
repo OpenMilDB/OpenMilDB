@@ -19,8 +19,12 @@ export interface CountryCapital {
   isoCode: string;
   name: string;
   capital: string;
-  lat: number;
-  lon: number;
+  lat: number;           // Country centroid latitude
+  lon: number;           // Country centroid longitude
+  capitalLat: number | null;   // Precise capital latitude
+  capitalLon: number | null;   // Precise capital longitude
+  displayLat: number;    // capitalLat ?? lat
+  displayLon: number;    // capitalLon ?? lon
   flagPath: string;
 }
 
@@ -32,6 +36,12 @@ export interface FactbookProfile {
   name: string;
   region: string;
   capital: string;
+  lat: number;           // Country centroid latitude
+  lon: number;           // Country centroid longitude
+  capitalLat: number | null;   // Precise capital latitude
+  capitalLon: number | null;   // Precise capital longitude
+  displayLat: number;    // capitalLat ?? lat
+  displayLon: number;    // capitalLon ?? lon
   militaryBranches?: string;
   militaryExpenditures?: string;
   personnelStrength?: string;

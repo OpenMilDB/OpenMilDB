@@ -100,8 +100,9 @@ export function parseFactbook(db: Database.Database): void {
     const fictionalData = JSON.parse(fs.readFileSync(FICTIONAL_PATH, 'utf8'));
     const insertFictional = db.prepare(`
       INSERT OR REPLACE INTO countries (
-        iso_code, name, region, capital, is_fictional, json_data, data_source, data_license
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        iso_code, name, region, capital, is_fictional, json_data, data_source, data_license,
+        lat, lon, capital_lat, capital_lon
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
     
     for (const entity of fictionalData.fictional_entities || []) {
@@ -113,7 +114,11 @@ export function parseFactbook(db: Database.Database): void {
         1,
         entity.json_data || '{}',
         entity.data_source || 'Unknown',
-        entity.data_license || 'Unknown'
+        entity.data_license || 'Unknown',
+        entity.lat || null,
+        entity.lon || null,
+        entity.capital_lat || null,
+        entity.capital_lon || null
       );
     }
     console.log(`🎭 Imported ${fictionalData.fictional_entities?.length || 0} fictional entities.`);
@@ -152,6 +157,7 @@ export function parseFactbook(db: Database.Database): void {
     name: string;
     region: string | null;
     capital: string | null;
+    capitalCoords: { lat: number; lon: number } | null;
     rawCoords: string | undefined;
     parsedCoords: { lat: number; lon: number } | null;
     branches: string | null;
@@ -184,6 +190,8 @@ export function parseFactbook(db: Database.Database): void {
 
       const region = cleanFactbookText(countryData['Geography']?.['Map references']?.text);
       const capital = cleanFactbookText(countryData['Government']?.['Capital']?.['name']?.text);
+      const rawCapitalCoords = countryData['Government']?.['Capital']?.['geographic coordinates']?.text;
+      const capitalCoords = parseFactbookCoordinates(rawCapitalCoords);
 
       const rawCoords = countryData['Geography']?.['Geographic coordinates']?.text;
       const parsedCoords = parseFactbookCoordinates(rawCoords);
@@ -216,6 +224,7 @@ export function parseFactbook(db: Database.Database): void {
         name,
         region,
         capital,
+        capitalCoords,
         rawCoords,
         parsedCoords,
         branches,
@@ -265,12 +274,12 @@ export function parseFactbook(db: Database.Database): void {
   // Insert combined records into SQLite
   const insertStmt = db.prepare(`
     INSERT OR REPLACE INTO countries (
-      iso_code, name, region, capital, lat, lon, flag_path,
+      iso_code, name, region, capital, capital_lat, capital_lon, lat, lon, flag_path,
       military_branches, military_expenditures, personnel_strength,
       profile_md, json_data, data_source, data_license, classification,
       is_fictional
     ) VALUES (
-      ?, ?, ?, ?, ?, ?, ?,
+      ?, ?, ?, ?, ?, ?, ?, ?, ?,
       ?, ?, ?,
       ?, ?, ?, ?, ?,
       ?
@@ -289,6 +298,8 @@ export function parseFactbook(db: Database.Database): void {
         country.name,
         country.region,
         country.capital,
+        country.capitalCoords?.lat ?? null,
+        country.capitalCoords?.lon ?? null,
         country.parsedCoords?.lat ?? null,
         country.parsedCoords?.lon ?? null,
         flagPath,
