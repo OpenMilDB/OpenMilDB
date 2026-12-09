@@ -81,3 +81,11 @@ This file tracks the "what" and "why" of the database structure and pipeline dec
 - **Nested FBS Generation**: Currently, the FBS generator flattens complex objects or treats them as strings. When sim requirements solidify, the generator should be updated to handle nested tables and enums.
 - **Automated Export**: Implementation of the "push" logic from `builder-config.json` to move generated `.fbs` files into sibling repositories.
 - **Flatc Integration**: Add a command to the pipeline to run the `flatc` compiler directly (generating Java/TS classes) after producing the `.fbs` files.
+
+## 13. Round-Trip Data Integrity & Editor Support
+- **Decision**: Implemented `deterministicStringify` and `exportRecordToJson` in `builder/src/utils/serialization.ts`.
+- **Why**: 
+    - **Single Source of Truth**: Ensures that data can be viewed and edited in the high-performance GUI while maintaining a transparent, version-controlled SSOT.
+    - **Clean Git Diffs**: Prevents noisy commits by ensuring consistent key ordering and formatting during export.
+    - **Malformed Resilience**: Hardened parsers to log errors for corrupted JSON files and continue processing, preventing build failures during data entry.
+    - **Tree Integrity**: Expanded hierarchy validation to support 5+ level deep command structures required for operational editor use.
