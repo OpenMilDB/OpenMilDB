@@ -41,7 +41,10 @@ Main owns the database. The renderer calls these channels through `window.electr
     - Implemented unified Geopolitical Layer with national flags and capital stars.
     - Developed interactive `BottomPanel` with Factbook and ORBAT data integration.
     - Migrated mock units to 20-digit MIL-STD-2525D SIDC compliance.
-    - **Implemented dynamic `FactbookPanel` with recursive JSON rendering and collapsible sections.**
+    - Implemented secure HTML rich text rendering in `FactbookPanel` with `DOMPurify`.
+    - Implemented dynamic `FactbookPanel` with recursive JSON rendering and collapsible sections.
+    - Implemented secure HTML rich text rendering in `FactbookPanel` with `DOMPurify`.
+
 
 | `db:getCapitals` | JSON array | Capital positions and flag icon references for Cesium |
 | `db:getFactbook` | JSON object | OpenFactBook record for the country detail panel, tab 1 |
