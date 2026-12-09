@@ -1,6 +1,6 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
 import * as path from 'path';
-import { initDb, closeDb } from './db';
+import { initDb, closeDb } from './db.ts';
 
 // Memory pointer tracking the open window to stop Vite HMR from spawning duplicates
 let mainWindow: BrowserWindow | null = null;
