@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { BASE_MAPS, DEFAULT_OVERLAYS } from './config/mapConfig';
 import { INITIAL_TACTICAL_UNITS } from './config/mockUnits';
 import { useCesiumViewer } from './hooks/useCesiumViewer';
@@ -8,6 +8,7 @@ import { useMapTerrain } from './hooks/useMapTerrain';
 import { useCoordinateTracker } from './hooks/useCoordinateTracker';
 import { useSymbolLayer, TacticalUnit } from './hooks/useSymbolLayer';
 import { useGeopoliticalLayer } from './hooks/useGeopoliticalLayer';
+import { usePanelLayout } from './hooks/usePanelLayout';
 
 import { LayerPicker } from './components/LayerPicker';
 import { Compass } from './components/Compass';
@@ -21,6 +22,16 @@ export default function App() {
   const { viewer, isReady } = useCesiumViewer('cesiumContainer');
   const { adjustTilt, resetTilt, resetNorthNadir } = useMapCamera(viewer);
   const coords = useCoordinateTracker(viewer, isReady);
+
+  const {
+    treeWidth,
+    telemetryHeight,
+    isResizingTree,
+    isResizingTelemetry,
+    setIsResizingTree,
+    setIsResizingTelemetry,
+    appRef
+  } = usePanelLayout(viewer);
 
   const [keysTimestamp, setKeysTimestamp] = useState(Date.now());
   const hasIonToken = Boolean(getCesiumIonToken());
@@ -41,23 +52,12 @@ export default function App() {
   const [orbatData, setOrbatData] = useState<any[] | null>(null);
   const [logs, setLogs] = useState<string[]>(['[OK] Map terrain, lighting, and MIL-STD-2525 unit layers online.']);
 
-  const [treeWidth, setTreeWidth] = useState<number>(300);
-  const [telemetryHeight, setTelemetryHeight] = useState<number>(200);
-  const [isResizingTree, setIsResizingTree] = useState<boolean>(false);
-  const [isResizingTelemetry, setIsResizingTelemetry] = useState<boolean>(false);
-
-  const appRef = useRef<HTMLDivElement>(null);
-
   useMapLayers(viewer, isReady, activeBaseMapId, overlays);
   useMapTerrain(viewer, isReady, terrainEnabled, sunlightEnabled, hillshadingEnabled);
   const geopoliticalVisible = overlays.find(o => o.id === 'geopolitical_layer')?.visible ?? true;
   useGeopoliticalLayer(viewer, isReady, geopoliticalVisible);
   useSymbolLayer(viewer, isReady, units);
   const activeBaseMap = BASE_MAPS.find((m) => m.id === activeBaseMapId) || BASE_MAPS[0];
-
-  const triggerCesiumResize = useCallback(() => {
-    if (viewer && !viewer.isDestroyed()) viewer.resize();
-  }, [viewer]);
 
   const handleUnitClick = useCallback((unitId: string) => {
     const unit = units.find(u => u.id === unitId);
@@ -113,37 +113,6 @@ export default function App() {
       }).catch(console.error);
     }
   }, [activeCountryCode]);
-
-  const handleMouseMove = useCallback((e: MouseEvent) => {
-    if (isResizingTree) {
-      setTreeWidth(Math.min(Math.max(e.clientX, 180), 600));
-      triggerCesiumResize();
-    }
-    if (isResizingTelemetry && appRef.current) {
-      const appBounds = appRef.current.getBoundingClientRect();
-      setTelemetryHeight(Math.min(Math.max(appBounds.bottom - e.clientY, 60), 500));
-      triggerCesiumResize();
-    }
-  }, [isResizingTree, isResizingTelemetry, triggerCesiumResize]);
-  const handleMouseUp = useCallback(() => {
-    setIsResizingTree(false);
-    setIsResizingTelemetry(false);
-    triggerCesiumResize();
-  }, [triggerCesiumResize]);
-
-  useEffect(() => {
-    if (isResizingTree || isResizingTelemetry) {
-      window.addEventListener('mousemove', handleMouseMove);
-      window.addEventListener('mouseup', handleMouseUp);
-    } else {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
-    }
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
-    };
-  }, [isResizingTree, isResizingTelemetry, handleMouseMove, handleMouseUp]);
 
   return (
     <div ref={appRef} style={{ display: 'flex', height: '100vh', width: '100vw', flexDirection: 'column', backgroundColor: '#121212', overflow: 'hidden', userSelect: isResizingTree || isResizingTelemetry ? 'none' : 'auto' }}>
