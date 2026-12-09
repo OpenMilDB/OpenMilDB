@@ -1,5 +1,6 @@
 import React from 'react';
 import { FactbookProfile, OrbatUnit } from '@shared/types';
+import { FactbookPanel } from './FactbookPanel';
 
 interface BottomPanelProps {
   height: number;
@@ -43,22 +44,12 @@ export const BottomPanel: React.FC<BottomPanelProps> = ({
         );
       case 'factbook':
         return (
-          <div style={{ padding: '10px', color: '#ccc' }}>
+          <div style={{ height: '100%', color: '#ccc' }}>
             {activeCountryCode ? (
               factbookData ? (
-                <div>
-                  <h4 style={{ margin: '0 0 10px 0', color: '#fff' }}>{factbookData.name} ({factbookData.isoCode})</h4>
-                  <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: '8px', fontSize: '13px' }}>
-                    <span style={{ color: '#888' }}>Capital:</span><span>{factbookData.capital}</span>
-                    <span style={{ color: '#888' }}>Region:</span><span>{factbookData.region}</span>
-                    <span style={{ color: '#888' }}>Military Branches:</span><span>{factbookData.militaryBranches || 'N/A'}</span>
-                    <span style={{ color: '#888' }}>Military Expenditure:</span><span>{factbookData.militaryExpenditures || 'N/A'}</span>
-                    <span style={{ color: '#888' }}>Personnel Strength:</span><span>{factbookData.personnelStrength || 'N/A'}</span>
-                  </div>
-                  {factbookData.profileMd && <div style={{ marginTop: '10px', borderTop: '1px solid #333', paddingTop: '10px', fontSize: '12px' }}>{factbookData.profileMd}</div>}
-                </div>
-              ) : <div style={{ color: '#888' }}>Loading Factbook data...</div>
-            ) : <div style={{ fontStyle: 'italic', color: '#666' }}>No country selected.</div>}
+                <FactbookPanel data={factbookData} />
+              ) : <div style={{ padding: '10px', color: '#888' }}>Loading Factbook data...</div>
+            ) : <div style={{ padding: '10px', fontStyle: 'italic', color: '#666' }}>No country selected.</div>}
           </div>
         );
       case 'orbat':

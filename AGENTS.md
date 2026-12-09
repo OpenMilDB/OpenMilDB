@@ -31,6 +31,18 @@ Main owns the database. The renderer calls these channels through `window.electr
 
 | Channel | Response | Purpose |
 | :--- | :--- | :--- |
+- **Done**:
+    - Created `/shared` directory for domain logic and types.
+    - Modularized Electron DB (`electron/db.ts`) and IPC (`electron/ipc.ts`).
+    - Implemented geographic fallback: `displayLat/Lon` prioritizing Capital City coordinates over Country Centroids.
+    - Established `dbService.ts` for typed renderer-to-main communication.
+    - Achieved 100% pass rate on IPC and Capital data unit tests.
+    - Staged and committed `.clineignore`.
+    - Implemented unified Geopolitical Layer with national flags and capital stars.
+    - Developed interactive `BottomPanel` with Factbook and ORBAT data integration.
+    - Migrated mock units to 20-digit MIL-STD-2525D SIDC compliance.
+    - **Implemented dynamic `FactbookPanel` with recursive JSON rendering and collapsible sections.**
+
 | `db:getCapitals` | JSON array | Capital positions and flag icon references for Cesium |
 | `db:getFactbook` | JSON object | OpenFactBook record for the country detail panel, tab 1 |
 | `db:getOrbatsByCountry` | JSON array | ORBAT scenarios for an ISO 3166-1 alpha-3 code, tab 2 |
