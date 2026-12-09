@@ -93,7 +93,7 @@ export function registerIpcHandlers() {
           effective_date as effectiveDate 
         FROM national_oobs 
         WHERE iso_code = ?
-      `).all();
+      `).all(isoCode);
     } catch (err) {
       console.error(`Error in ${IPC_CHANNELS.GET_ORBATS_BY_COUNTRY}:`, err);
       return [];
@@ -120,7 +120,7 @@ export function registerIpcHandlers() {
           elevation 
         FROM orbat_units 
         WHERE orbat_id = ?
-      `).all() as OrbatUnit[];
+      `).all(orbatId) as OrbatUnit[];
 
       if (scenarioUnits.length > 0) return scenarioUnits;
 
@@ -139,7 +139,7 @@ export function registerIpcHandlers() {
           0 as elevation
         FROM oob_units 
         WHERE oob_id = ?
-      `).all() as any[];
+      `).all(orbatId) as any[];
     } catch (err) {
       console.error(`Error in ${IPC_CHANNELS.GET_ORBAT_TREE}:`, err);
       return [];
