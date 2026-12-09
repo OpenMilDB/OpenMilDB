@@ -53,16 +53,23 @@ describe('Shared Utilities', () => {
   });
 
   describe('sidc.ts', () => {
-    it('should validate 20-digit SIDC', () => {
+    it('should validate 20-digit SIDC and legacy SIDC', () => {
       expect(isValidSIDC('10031000001211000000')).toBe(true);
-      expect(isValidSIDC('SFGPUCI---*****')).toBe(false); // Legacy 2525C
+      expect(isValidSIDC('SFGPUCI---*****')).toBe(true); // Legacy 2525C
       expect(isValidSIDC('123')).toBe(false);
     });
 
     it('should extract affiliation correctly', () => {
+      // 2525D
       expect(getAffiliationFromSIDC('10031000001211000000')).toBe('FRIENDLY'); // 4th digit is 3
       expect(getAffiliationFromSIDC('10061000001211000000')).toBe('HOSTILE');  // 4th digit is 6
       expect(getAffiliationFromSIDC('10041000001211000000')).toBe('NEUTRAL');  // 4th digit is 4
+      
+      // 2525C
+      expect(getAffiliationFromSIDC('SFGPUCI---*****')).toBe('FRIENDLY'); // 2nd char is F
+      expect(getAffiliationFromSIDC('SHGPUCI---*****')).toBe('HOSTILE');  // 2nd char is H
+      expect(getAffiliationFromSIDC('SNGPUCI---*****')).toBe('NEUTRAL');  // 2nd char is N
+      
       expect(getAffiliationFromSIDC('invalid')).toBe('UNKNOWN');
     });
   });

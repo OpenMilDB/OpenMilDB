@@ -1,6 +1,7 @@
 // src/hooks/useSymbolLayer.ts
 import { useEffect, useRef } from 'react';
 import { createSymbolResource } from '../utils/symbolUtils';
+import { getAffiliationFromSIDC } from '@shared/utils/sidc';
 
 export interface TacticalUnit {
   id: string;
@@ -18,20 +19,15 @@ const ICON_ALTITUDE_THRESHOLD = 100000;   // 100 km
 const DOT_MAX_ALTITUDE_THRESHOLD = 1000000; // 1,000 km
 
 function getAffiliationColor(sidc: string, Cesium: any) {
-  const affiliation = sidc.charAt(1)?.toUpperCase() || sidc.charAt(3)?.toUpperCase();
+  const affiliation = getAffiliationFromSIDC(sidc);
   switch (affiliation) {
-    case 'F':
-    case 'A':
-    case 'D':
-    case 'M':
+    case 'FRIENDLY':
       return Cesium.Color.fromCssColorString('#00aaff'); // Friendly Blue
-    case 'H':
-    case 'J':
-    case 'K':
+    case 'HOSTILE':
       return Cesium.Color.fromCssColorString('#ff3333'); // Hostile Red
-    case 'N':
-    case 'L':
+    case 'NEUTRAL':
       return Cesium.Color.fromCssColorString('#00dc82'); // Neutral Green
+    case 'UNKNOWN':
     default:
       return Cesium.Color.fromCssColorString('#ffcc00'); // Unknown Yellow
   }

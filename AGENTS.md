@@ -43,7 +43,7 @@ Main owns the database. The renderer calls these channels through `window.electr
     - Migrated mock units to 20-digit MIL-STD-2525D SIDC compliance.
     - Implemented secure HTML rich text rendering in `FactbookPanel` with `DOMPurify`.
     - Implemented dynamic `FactbookPanel` with recursive JSON rendering and collapsible sections.
-    - Implemented secure HTML rich text rendering in `FactbookPanel` with `DOMPurify`.
+    - Standardized SIDC affiliation parsing for both 20-digit (2525D) and 15-character (legacy) codes.
 
 
 | `db:getCapitals` | JSON array | Capital positions and flag icon references for Cesium |
@@ -98,6 +98,7 @@ Unit trees live in relational tables and are exported as nested ORBAT Mapper `su
     - Implemented unified Geopolitical Layer with national flags and capital stars.
     - Developed interactive `BottomPanel` with Factbook and ORBAT data integration.
     - Migrated mock units to 20-digit MIL-STD-2525D SIDC compliance.
+    - Standardized SIDC affiliation parsing for both 20-digit (2525D) and 15-character (legacy) codes.
 - **In Progress**: 
     - Refining ORBAT tree navigation and sidebar hierarchy.
 - **Next**:
