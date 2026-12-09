@@ -1,4 +1,3 @@
-import { IPC_CHANNELS } from '@shared/constants/ipc';
 import { 
   CountryCapital, 
   FactbookProfile, 
@@ -7,14 +6,14 @@ import {
 
 /**
  * Service to interact with the Electron Main process database via IPC.
- * Provides typed wrappers around the window.electron.ipcRenderer.invoke calls.
+ * Provides typed wrappers around the window.electron IPC bridge.
  */
 export const dbService = {
   /**
    * Fetches all country capitals with their geographic coordinates and flag paths.
    */
   getCapitals: async (): Promise<CountryCapital[]> => {
-    return window.electron.ipcRenderer.invoke(IPC_CHANNELS.GET_CAPITALS);
+    return window.electron.getCapitals();
   },
 
   /**
@@ -22,7 +21,7 @@ export const dbService = {
    * @param isoCode ISO 3166-1 alpha-3 code (e.g., 'USA', 'UKR')
    */
   getFactbook: async (isoCode: string): Promise<FactbookProfile | null> => {
-    return window.electron.ipcRenderer.invoke(IPC_CHANNELS.GET_FACTBOOK, isoCode);
+    return window.electron.getFactbook(isoCode);
   },
 
   /**
@@ -30,7 +29,7 @@ export const dbService = {
    * @param isoCode ISO 3166-1 alpha-3 code
    */
   getOrbatsByCountry: async (isoCode: string): Promise<any[]> => {
-    return window.electron.ipcRenderer.invoke(IPC_CHANNELS.GET_ORBATS_BY_COUNTRY, isoCode);
+    return window.electron.getOrbatsByCountry(isoCode);
   },
 
   /**
@@ -38,6 +37,6 @@ export const dbService = {
    * @param orbatId The unique identifier for the ORBAT or OOB
    */
   getOrbatTree: async (orbatId: string): Promise<OrbatUnit[]> => {
-    return window.electron.ipcRenderer.invoke(IPC_CHANNELS.GET_ORBAT_TREE, orbatId);
+    return window.electron.getOrbatTree(orbatId);
   }
 };

@@ -28,7 +28,7 @@ npm run dev:electron   # Electron against that URL (requires VITE_DEV_SERVER_URL
 
 ## IPC contracts
 
-Main owns the database. The renderer calls these channels through `window.electron.ipcRenderer.invoke`. Responses use the formats below. Do not invent parallel channel names.
+Main owns the database. The renderer calls these channels through the hardened `window.electron` bridge. Responses use the formats below. Do not invent parallel channel names.
 
 | Channel | Response | Purpose |
 | :--- | :--- | :--- |
@@ -44,7 +44,7 @@ Read API, when the embedded server exists:
 | `GET /api/v1/orbat` | ORBAT Mapper JSON | External ORBAT tree, nested `subordinates` |
 | `GET /api/v1/factbook` | OpenFactBook JSON | Geopolitical metrics by ISO 3166-1 alpha-3 |
 
-`electron/preload.js` currently exposes a generic `invoke` / `on` / `send` bridge. `electron/main.ts` registers no `ipcMain` handlers. Adding a channel means a typed handler in main and a typed wrapper in the renderer. Keep `nodeIntegration: false` and `contextIsolation: true`.
+`electron/preload.js` exposes a hardened, typed IPC bridge (e.g., `window.electron.getCapitals()`). `electron/main.ts` registers `ipcMain` handlers via `registerIpcHandlers()`. Adding a channel means a typed handler in main, a typed exposure in preload, and a typed wrapper in the renderer. Keep `nodeIntegration: false` and `contextIsolation: true`.
 
 ## MIL-STD-2525D SIDC
 

@@ -1,10 +1,15 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
+/**
+ * Hardened Preload Script
+ * 
+ * Exposes only specific, validated IPC channels to the renderer process
+ * via contextBridge. This prevents the renderer from sending arbitrary
+ * IPC messages or accessing sensitive Electron APIs.
+ */
 contextBridge.exposeInMainWorld('electron', {
-  ipcRenderer: {
-    invoke: (channel, ...args) => ipcRenderer.invoke(channel, ...args),
-    on: (channel, listener) => ipcRenderer.on(channel, listener),
-    send: (channel, ...args) => ipcRenderer.send(channel, ...args),
-    removeListener: (channel, listener) => ipcRenderer.removeListener(channel, listener)
-  }
+  getCapitals: () => ipcRenderer.invoke('db:getCapitals'),
+  getFactbook: (isoCode) => ipcRenderer.invoke('db:getFactbook', isoCode),
+  getOrbatsByCountry: (isoCode) => ipcRenderer.invoke('db:getOrbatsByCountry', isoCode),
+  getOrbatTree: (orbatId) => ipcRenderer.invoke('db:getOrbatTree', orbatId)
 });

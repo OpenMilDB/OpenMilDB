@@ -1,6 +1,18 @@
 # Decisions Log
 
 ## 2026-12-08
+### Harden Electron IPC Bridge
+
+- **Context**: The initial implementation of `electron/preload.js` exposed the entire `ipcRenderer` object to the renderer process, posing a security risk.
+- **Decision**: Harden the `preload.js` script by using `contextBridge.exposeInMainWorld` to only expose a limited set of typed methods: `getCapitals`, `getFactbook`, `getOrbatsByCountry`, and `getOrbatTree`.
+- **Implementation**:
+    - Modified `electron/preload.js` to expose a hardened `window.electron` bridge.
+    - Updated `src/vite-env.d.ts` with TypeScript definitions for the new bridge.
+    - Refactored `src/services/dbService.ts` to use the typed bridge methods.
+    - Updated `AGENTS.md` to reflect the hardened IPC contract.
+- **Consequences**: Reduced attack surface, improved maintainability, and enhanced type safety at the IPC boundary.
+
+
 
 ### Completed Milestones
 - Created `/shared` directory for domain logic and types.
