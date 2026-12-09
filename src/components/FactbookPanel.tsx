@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { FactbookProfile } from '@shared/types';
+import DOMPurify from 'dompurify';
 
 interface FactbookPanelProps {
   data: FactbookProfile;
@@ -28,7 +29,7 @@ export const FactbookPanel: React.FC<FactbookPanelProps> = ({ data }) => {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', color: '#ccc' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', color: '#ccc', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       <div style={{ padding: '12px', borderBottom: '1px solid #333', background: '#1a1a1a', flexShrink: 0 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
@@ -44,7 +45,7 @@ export const FactbookPanel: React.FC<FactbookPanelProps> = ({ data }) => {
         </div>
       </div>
 
-      <div style={{ flex: 1, overflowY: 'auto', padding: '12px' }}>
+      <div style={{ flex: 1, overflowY: 'auto', padding: '12px' }} className="factbook-scroll-container">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '12px', marginBottom: '20px' }}>
           <div style={{ background: '#222', padding: '8px', borderRadius: '4px' }}>
             <div style={{ color: '#888', fontSize: '11px', fontWeight: 'bold' }}>CAPITAL</div>
@@ -78,6 +79,17 @@ export const FactbookPanel: React.FC<FactbookPanelProps> = ({ data }) => {
           </CollapsibleSection>
         )}
       </div>
+      <style>{`
+        .factbook-content p { margin: 0 0 12px 0; }
+        .factbook-content p:last-child { margin-bottom: 0; }
+        .factbook-content strong { color: #fff; font-weight: 600; }
+        .factbook-content ul { margin: 8px 0; padding-left: 20px; list-style-type: disc; }
+        .factbook-content li { margin-bottom: 4px; }
+        .factbook-scroll-container::-webkit-scrollbar { width: 8px; }
+        .factbook-scroll-container::-webkit-scrollbar-track { background: #1a1a1a; }
+        .factbook-scroll-container::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        .factbook-scroll-container::-webkit-scrollbar-thumb:hover { background: #444; }
+      `}</style>
     </div>
   );
 };
@@ -115,10 +127,25 @@ const CollapsibleSection: React.FC<{
   );
 };
 
+const FormattedText: React.FC<{ html: string }> = ({ html }) => {
+  const sanitized = useMemo(() => DOMPurify.sanitize(html), [html]);
+  return (
+    <div 
+      className="factbook-content"
+      style={{ fontSize: '13px', lineHeight: '1.5', color: '#ccc' }}
+      dangerouslySetInnerHTML={{ __html: sanitized }} 
+    />
+  );
+};
+
 const FactbookValue: React.FC<{ value: any; level: number }> = ({ value, level }) => {
   if (value === null || value === undefined) return <span style={{ color: '#666' }}>N/A</span>;
   if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-    return <span style={{ color: '#ccc' }}>{String(value)}</span>;
+    const strValue = String(value);
+    if (strValue.includes('<') && strValue.includes('>')) {
+      return <FormattedText html={strValue} />;
+    }
+    return <span style={{ color: '#ccc' }}>{strValue}</span>;
   }
   if (Array.isArray(value)) {
     if (value.length === 0) return <span style={{ color: '#666' }}>None</span>;
@@ -136,7 +163,11 @@ const FactbookValue: React.FC<{ value: any; level: number }> = ({ value, level }
     if (value.text && typeof value.text === 'string') {
       return (
         <div style={{ color: '#ccc' }}>
-          {value.text}
+          {value.text.includes('<') && value.text.includes('>') ? (
+            <FormattedText html={value.text} />
+          ) : (
+            value.text
+          )}
           {value.date && <span style={{ color: '#666', fontSize: '11px', marginLeft: '8px' }}>({value.date})</span>}
         </div>
       );
