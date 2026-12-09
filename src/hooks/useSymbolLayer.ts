@@ -11,6 +11,7 @@ export interface TacticalUnit {
   elevation?: number;
   higherFormation?: string;
   echelon?: string;
+  countryCode?: string; // ISO 3166-1 alpha-3 (Field CC)
 }
 
 const ICON_ALTITUDE_THRESHOLD = 100000;   // 100 km

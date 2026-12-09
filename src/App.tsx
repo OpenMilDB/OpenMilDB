@@ -6,13 +6,16 @@ import { useMapCamera } from './hooks/useMapCamera';
 import { useMapLayers } from './hooks/useMapLayers';
 import { useMapTerrain } from './hooks/useMapTerrain';
 import { useCoordinateTracker } from './hooks/useCoordinateTracker';
-import { useSymbolLayer } from './hooks/useSymbolLayer';
+import { useSymbolLayer, TacticalUnit } from './hooks/useSymbolLayer';
 import { useGeopoliticalLayer } from './hooks/useGeopoliticalLayer';
 
 import { LayerPicker } from './components/LayerPicker';
 import { Compass } from './components/Compass';
 import { CoordinateHUD } from './components/CoordinateHUD';
+import { BottomPanel } from './components/BottomPanel';
 import { getCesiumIonToken, getCartoApiKey } from './utils/keys';
+import { dbService } from './services/dbService';
+import { FactbookProfile } from '@shared/types';
 
 export default function App() {
   const { viewer, isReady } = useCesiumViewer('cesiumContainer');
@@ -20,78 +23,108 @@ export default function App() {
   const coords = useCoordinateTracker(viewer, isReady);
 
   const [keysTimestamp, setKeysTimestamp] = useState(Date.now());
-
   const hasIonToken = Boolean(getCesiumIonToken());
   const hasCartoKey = Boolean(getCartoApiKey());
-
   const INITIAL_BASEMAP = hasIonToken ? 'bing_aerial' : 'blue_marble_nasa';
 
   const [activeBaseMapId, setActiveBaseMapId] = useState(INITIAL_BASEMAP);
   const [overlays, setOverlays] = useState(DEFAULT_OVERLAYS);
-
   const [terrainEnabled, setTerrainEnabled] = useState(true);
   const [sunlightEnabled, setSunlightEnabled] = useState(false);
   const [hillshadingEnabled, setHillshadingEnabled] = useState(true);
 
-  // Tactical Unit State for MIL-STD-2525 Symbology
-  const [units] = useState(INITIAL_TACTICAL_UNITS);
+  const [units] = useState<(TacticalUnit & { countryCode?: string })[]>(INITIAL_TACTICAL_UNITS);
+  const [activeTab, setActiveTab] = useState<string>('logs');
+  const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
+  const [activeCountryCode, setActiveCountryCode] = useState<string | null>(null);
+  const [factbookData, setFactbookData] = useState<FactbookProfile | null>(null);
+  const [orbatData, setOrbatData] = useState<any[] | null>(null);
+  const [logs, setLogs] = useState<string[]>(['[OK] Map terrain, lighting, and MIL-STD-2525 unit layers online.']);
 
-  // Panel Size States
   const [treeWidth, setTreeWidth] = useState<number>(300);
   const [telemetryHeight, setTelemetryHeight] = useState<number>(200);
-
-  // Resizing Active States
   const [isResizingTree, setIsResizingTree] = useState<boolean>(false);
   const [isResizingTelemetry, setIsResizingTelemetry] = useState<boolean>(false);
 
   const appRef = useRef<HTMLDivElement>(null);
 
-  // Sync Layers, Terrain & Geopolitical Entities
   useMapLayers(viewer, isReady, activeBaseMapId, overlays);
   useMapTerrain(viewer, isReady, terrainEnabled, sunlightEnabled, hillshadingEnabled);
-  
   const geopoliticalVisible = overlays.find(o => o.id === 'geopolitical_layer')?.visible ?? true;
   useGeopoliticalLayer(viewer, isReady, geopoliticalVisible);
-
   useSymbolLayer(viewer, isReady, units);
-
-  // Helper to find display name of active provider
   const activeBaseMap = BASE_MAPS.find((m) => m.id === activeBaseMapId) || BASE_MAPS[0];
 
   const triggerCesiumResize = useCallback(() => {
-    if (viewer && !viewer.isDestroyed()) {
-      viewer.resize();
-    }
+    if (viewer && !viewer.isDestroyed()) viewer.resize();
   }, [viewer]);
 
-  const handleMouseDownTree = (e: React.MouseEvent) => {
-    e.preventDefault();
-    setIsResizingTree(true);
-  };
+  const handleUnitClick = useCallback((unitId: string) => {
+    const unit = units.find(u => u.id === unitId);
+    if (unit) {
+      setSelectedUnitId(unitId);
+      setActiveTab('details');
+      if (unit.countryCode) setActiveCountryCode(unit.countryCode);
+      setLogs(prev => [...prev, `[INFO] Selected unit: ${unit.name}`]);
+    }
+  }, [units]);
 
-  const handleMouseDownTelemetry = (e: React.MouseEvent) => {
-    e.preventDefault();
-    setIsResizingTelemetry(true);
-  };
+  const handleCountryClick = useCallback((isoCode: string) => {
+    setActiveCountryCode(isoCode);
+    setActiveTab('factbook');
+    setLogs(prev => [...prev, `[INFO] Selected country: ${isoCode}`]);
+  }, []);
 
-  const handleMouseMove = useCallback(
-    (e: MouseEvent) => {
-      if (isResizingTree) {
-        const newWidth = Math.min(Math.max(e.clientX, 180), 600);
-        setTreeWidth(newWidth);
-        triggerCesiumResize();
+  useEffect(() => {
+    if (!isReady || !viewer) return;
+    const Cesium = (window as any).Cesium;
+    const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+    handler.setInputAction((click: any) => {
+      const pickedObject = viewer.scene.pick(click.position);
+      if (Cesium.defined(pickedObject)) {
+        const id = pickedObject.id?.id || pickedObject.id;
+        if (typeof id === 'string') {
+          if (id.startsWith('flag-') || id.startsWith('capital-')) {
+            handleCountryClick(id.split('-')[1]);
+          } else if (units.some(u => u.id === id)) {
+            handleUnitClick(id);
+          }
+        }
       }
+    }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+    return () => handler.destroy();
+  }, [isReady, viewer, handleUnitClick, handleCountryClick, units]);
 
-      if (isResizingTelemetry && appRef.current) {
-        const appBounds = appRef.current.getBoundingClientRect();
-        const newHeight = appBounds.bottom - e.clientY;
-        setTelemetryHeight(Math.min(Math.max(newHeight, 60), 500));
-        triggerCesiumResize();
-      }
-    },
-    [isResizingTree, isResizingTelemetry, triggerCesiumResize]
-  );
+  useEffect(() => {
+    if (activeCountryCode) {
+      setFactbookData(null);
+      setOrbatData(null);
+      dbService.getFactbook(activeCountryCode).then(data => {
+        if (data) setFactbookData(data);
+        else setFactbookData({
+          isoCode: activeCountryCode, name: activeCountryCode, region: 'Unknown', capital: 'Unknown',
+          lat: 0, lon: 0, capitalLat: null, capitalLon: null, displayLat: 0, displayLon: 0,
+          profileMd: `Mock profile for ${activeCountryCode}.`, jsonData: {}
+        });
+      }).catch(console.error);
+      dbService.getOrbatsByCountry(activeCountryCode).then(data => {
+        if (data && data.length > 0) setOrbatData(data);
+        else setOrbatData([{ id: 'mock-orbat-1', name: `Default ${activeCountryCode} OOB`, classification: 'UNCLASSIFIED', effectiveDate: new Date().toISOString().split('T')[0] }]);
+      }).catch(console.error);
+    }
+  }, [activeCountryCode]);
 
+  const handleMouseMove = useCallback((e: MouseEvent) => {
+    if (isResizingTree) {
+      setTreeWidth(Math.min(Math.max(e.clientX, 180), 600));
+      triggerCesiumResize();
+    }
+    if (isResizingTelemetry && appRef.current) {
+      const appBounds = appRef.current.getBoundingClientRect();
+      setTelemetryHeight(Math.min(Math.max(appBounds.bottom - e.clientY, 60), 500));
+      triggerCesiumResize();
+    }
+  }, [isResizingTree, isResizingTelemetry, triggerCesiumResize]);
   const handleMouseUp = useCallback(() => {
     setIsResizingTree(false);
     setIsResizingTelemetry(false);
@@ -106,7 +139,6 @@ export default function App() {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
     }
-
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
@@ -114,119 +146,30 @@ export default function App() {
   }, [isResizingTree, isResizingTelemetry, handleMouseMove, handleMouseUp]);
 
   return (
-    <div
-      ref={appRef}
-      style={{
-        display: 'flex',
-        height: '100vh',
-        width: '100vw',
-        flexDirection: 'column',
-        backgroundColor: '#121212',
-        overflow: 'hidden',
-        userSelect: isResizingTree || isResizingTelemetry ? 'none' : 'auto',
-      }}
-    >
+    <div ref={appRef} style={{ display: 'flex', height: '100vh', width: '100vw', flexDirection: 'column', backgroundColor: '#121212', overflow: 'hidden', userSelect: isResizingTree || isResizingTelemetry ? 'none' : 'auto' }}>
       <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
-        {/* Left ORBAT Tree Panel */}
-        <div
-          style={{
-            width: `${treeWidth}px`,
-            flexShrink: 0,
-            borderRight: '1px solid #333',
-            padding: 15,
-            background: '#1a1a1a',
-            overflowY: 'auto',
-          }}
-        >
+        <div style={{ width: `${treeWidth}px`, flexShrink: 0, borderRight: '1px solid #333', padding: 15, background: '#1a1a1a', overflowY: 'auto' }}>
           <h3 style={{ margin: '0 0 10px 0', fontSize: 14, color: '#888' }}>ORBAT TREE</h3>
           <div style={{ fontSize: 13, color: '#aaa' }}>
             {units.map((unit) => (
-              <div key={unit.id} style={{ marginBottom: 6 }}>
+              <div key={unit.id} onClick={() => handleUnitClick(unit.id)} style={{ marginBottom: 6, cursor: 'pointer', color: selectedUnitId === unit.id ? '#fff' : '#aaa', fontWeight: selectedUnitId === unit.id ? 'bold' : 'normal' }}>
                 • {unit.name} ({unit.higherFormation || 'UNASSIGNED'})
               </div>
             ))}
           </div>
         </div>
-
-        {/* Vertical Resize Slider */}
-        <div
-          onMouseDown={handleMouseDownTree}
-          style={{
-            width: '6px',
-            cursor: 'col-resize',
-            backgroundColor: isResizingTree ? '#007acc' : '#222222',
-            transition: 'background-color 0.15s ease',
-            zIndex: 10,
-          }}
-        />
-
-        {/* Cesium Map Viewport */}
+        <div onMouseDown={() => setIsResizingTree(true)} style={{ width: '6px', cursor: 'col-resize', backgroundColor: isResizingTree ? '#007acc' : '#222222', zIndex: 10 }} />
         <div style={{ flex: 1, position: 'relative', background: '#000', overflow: 'hidden' }}>
-          <LayerPicker
-            baseMaps={BASE_MAPS}
-            activeBaseMapId={activeBaseMapId}
-            onSelectBaseMap={setActiveBaseMapId}
-            overlays={overlays}
-            onToggleOverlay={(id) => {
-              setOverlays((prev) =>
-                prev.map((o) => (o.id === id ? { ...o, visible: !o.visible } : o))
-              );
-            }}
-            terrainEnabled={terrainEnabled}
-            onToggleTerrain={() => setTerrainEnabled((prev) => !prev)}
-            sunlightEnabled={sunlightEnabled}
-            onToggleSunlight={() => setSunlightEnabled((prev) => !prev)}
-            hillshadingEnabled={hillshadingEnabled}
-            onToggleHillshading={() => setHillshadingEnabled((prev) => !prev)}
-            onTiltChange={adjustTilt}
-            onResetTilt={resetTilt}
-            onResetNorthNadir={resetNorthNadir}
-            hasIonToken={hasIonToken}
-            hasCartoKey={hasCartoKey}
-            onRefreshKeys={() => setKeysTimestamp(Date.now())}
-          />
-
-          {isReady && viewer && (
-            <Compass viewer={viewer} onResetNorth={resetNorthNadir} />
-          )}
-
-          {/* Cesium Canvas Container */}
+          <LayerPicker baseMaps={BASE_MAPS} activeBaseMapId={activeBaseMapId} onSelectBaseMap={setActiveBaseMapId} overlays={overlays} onToggleOverlay={(id) => setOverlays((prev) => prev.map((o) => (o.id === id ? { ...o, visible: !o.visible } : o)))} terrainEnabled={terrainEnabled} onToggleTerrain={() => setTerrainEnabled((prev) => !prev)} sunlightEnabled={sunlightEnabled} onToggleSunlight={() => setSunlightEnabled((prev) => !prev)} hillshadingEnabled={hillshadingEnabled} onToggleHillshading={() => setHillshadingEnabled((prev) => !prev)} onTiltChange={adjustTilt} onResetTilt={resetTilt} onResetNorthNadir={resetNorthNadir} hasIonToken={hasIonToken} hasCartoKey={hasCartoKey} onRefreshKeys={() => setKeysTimestamp(Date.now())} />
+          {isReady && viewer && <Compass viewer={viewer} onResetNorth={resetNorthNadir} />}
           <div id="cesiumContainer" style={{ width: '100%', height: '100%' }} />
-
-          {/* Bottom-Left Collapsible Tactical Coordinate HUD */}
           <CoordinateHUD coords={coords} activeBaseMapName={activeBaseMap.name} />
         </div>
       </div>
-
-      {/* Horizontal Resize Slider */}
-      <div
-        onMouseDown={handleMouseDownTelemetry}
-        style={{
-          height: '6px',
-          cursor: 'row-resize',
-          backgroundColor: isResizingTelemetry ? '#007acc' : '#222222',
-          transition: 'background-color 0.15s ease',
-          zIndex: 10,
-        }}
-      />
-
-      {/* Telemetry Log Panel */}
-      <div
-        style={{
-          height: `${telemetryHeight}px`,
-          flexShrink: 0,
-          borderTop: '1px solid #333',
-          padding: 15,
-          background: '#161616',
-          overflowY: 'auto',
-          boxSizing: 'border-box',
-        }}
-      >
-        <h3 style={{ margin: '0 0 8px 0', fontSize: 14, color: '#888' }}>TELEMETRY LOG</h3>
-        <div style={{ fontSize: 12, fontFamily: 'monospace', color: '#0adb6b' }}>
-          [OK] Map terrain, lighting, and MIL-STD-2525 unit layers online.
-        </div>
-      </div>
+      <div onMouseDown={() => setIsResizingTelemetry(true)} style={{ height: '6px', cursor: 'row-resize', backgroundColor: isResizingTelemetry ? '#007acc' : '#222222', zIndex: 10 }} />
+      <BottomPanel height={telemetryHeight} activeTab={activeTab} onTabChange={setActiveTab} selectedUnit={units.find(u => u.id === selectedUnitId) ? { ...units.find(u => u.id === selectedUnitId)!, parentId: null, elevation: units.find(u => u.id === selectedUnitId)!.elevation || 0, affiliation: 'FRIENDLY', echelon: units.find(u => u.id === selectedUnitId)!.echelon || 'Unknown' } : null} activeCountryCode={activeCountryCode} factbookData={factbookData} orbatData={orbatData} logs={logs} />
     </div>
   );
 }
+
+

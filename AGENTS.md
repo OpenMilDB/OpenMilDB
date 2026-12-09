@@ -80,11 +80,15 @@ Unit trees live in relational tables and are exported as nested ORBAT Mapper `su
     - Established `dbService.ts` for typed renderer-to-main communication.
     - Achieved 100% pass rate on IPC and Capital data unit tests.
     - Staged and committed `.clineignore`.
+    - Implemented unified Geopolitical Layer with national flags and capital stars.
+    - Developed interactive `BottomPanel` with Factbook and ORBAT data integration.
+    - Migrated mock units to 20-digit MIL-STD-2525D SIDC compliance.
 - **In Progress**: 
-    - Preparing Cesium renderer to utilize `displayLat/Lon` for national flag billboards.
+    - Refining ORBAT tree navigation and sidebar hierarchy.
 - **Next**:
-    - Implement flag billboard rendering in `src/hooks/useMapLayers.ts`.
+    - Implement `better-sqlite3` and `umzug` for production-grade database management.
     - Verify data ingestion coverage for fictional/training entities.
+    - Add support for real-time telemetry updates in the Bottom Panel.
 
 ### Technical Notes
 - **Fallback Logic**: SQL `COALESCE(capital_lat, lat)` is used in the main process to ensure the renderer receives valid coordinates even if capital-specific data is missing.

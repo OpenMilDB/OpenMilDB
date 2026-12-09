@@ -1,9 +1,9 @@
 export function getCesiumIonToken(): string {
-  return localStorage.getItem('CESIUM_ION_TOKEN') || import.meta.env.VITE_CESIUM_ION_TOKEN || '';
+  return window.APP_CONFIG?.CESIUM_ION_TOKEN || localStorage.getItem('CESIUM_ION_TOKEN') || import.meta.env.VITE_CESIUM_ION_TOKEN || '';
 }
 
 export function getCartoApiKey(): string {
-  return localStorage.getItem('CARTO_API_KEY') || import.meta.env.VITE_CARTO_API_KEY || '';
+  return window.APP_CONFIG?.CARTO_API_KEY || localStorage.getItem('CARTO_API_KEY') || import.meta.env.VITE_CARTO_API_KEY || '';
 }
 
 export function setCesiumIonToken(token: string): void {

@@ -2,7 +2,6 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 
-// Type declaration for runtime window config
 declare global {
   interface Window {
     APP_CONFIG?: {
@@ -30,3 +29,4 @@ async function initApp() {
 }
 
 initApp();
+
