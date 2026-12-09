@@ -50,7 +50,7 @@ export function useMapTerrain(
           console.warn('Ellipsoid fallback error:', err);
         }
 
-        globe.depthTestAgainstTerrain = false;
+        globe.depthTestAgainstTerrain = true;
         globe.enableLighting = false;
         globe.showGroundAtmosphere = false;
       }

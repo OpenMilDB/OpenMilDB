@@ -15,31 +15,30 @@ export function usePanelLayout(viewer: any) {
 
   const appRef = useRef<HTMLDivElement>(null);
 
-  const triggerCesiumResize = useCallback(() => {
+  // Trigger Cesium resize when dimensions change
+  useEffect(() => {
     if (viewer && !viewer.isDestroyed()) {
       viewer.resize();
     }
-  }, [viewer]);
+  }, [viewer, treeWidth, telemetryHeight]);
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
     if (isResizingTree) {
       // Limit sidebar width between 180px and 600px
       setTreeWidth(Math.min(Math.max(e.clientX, 180), 600));
-      triggerCesiumResize();
     }
     if (isResizingTelemetry && appRef.current) {
       const appBounds = appRef.current.getBoundingClientRect();
-      // Limit bottom panel height between 60px and 500px
-      setTelemetryHeight(Math.min(Math.max(appBounds.bottom - e.clientY, 60), 500));
-      triggerCesiumResize();
+      // Increase maximum drag-resize height limit to 80% of window height
+      const maxHeight = window.innerHeight * 0.8;
+      setTelemetryHeight(Math.min(Math.max(appBounds.bottom - e.clientY, 60), maxHeight));
     }
-  }, [isResizingTree, isResizingTelemetry, triggerCesiumResize]);
+  }, [isResizingTree, isResizingTelemetry]);
 
   const handleMouseUp = useCallback(() => {
     setIsResizingTree(false);
     setIsResizingTelemetry(false);
-    triggerCesiumResize();
-  }, [triggerCesiumResize]);
+  }, []);
 
   useEffect(() => {
     if (isResizingTree || isResizingTelemetry) {
@@ -58,6 +57,7 @@ export function usePanelLayout(viewer: any) {
   return {
     treeWidth,
     telemetryHeight,
+    setTelemetryHeight,
     isResizingTree,
     isResizingTelemetry,
     setIsResizingTree,

@@ -54,8 +54,8 @@ export function useGeopoliticalLayer(viewer: any, isReady: boolean, visible: boo
             height: 16,
             horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
             verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-            heightReference: Cesium.HeightReference.RELATIVE_TO_GROUND,
-            disableDepthTestDistance: Number.POSITIVE_INFINITY,
+            heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+            disableDepthTestDistance: 5000000,
             // Show flags more prominently when zoomed out
             scaleByDistance: new Cesium.NearFarScalar(1.5e2, 1.0, 1.5e7, 0.5),
             translucencyByDistance: new Cesium.NearFarScalar(5.0e6, 1.0, 1.5e7, 0.0),
@@ -70,7 +70,7 @@ export function useGeopoliticalLayer(viewer: any, isReady: boolean, visible: boo
             verticalOrigin: Cesium.VerticalOrigin.TOP,
             pixelOffset: new Cesium.Cartesian2(0, 4),
             distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 8.0e6),
-            disableDepthTestDistance: Number.POSITIVE_INFINITY,
+            disableDepthTestDistance: 5000000,
           }
         });
         entitiesRef.current.push(flagEntity);
@@ -87,9 +87,9 @@ export function useGeopoliticalLayer(viewer: any, isReady: boolean, visible: boo
             width: 18,
             height: 18,
             horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
-            verticalOrigin: Cesium.VerticalOrigin.CENTER,
-            heightReference: Cesium.HeightReference.RELATIVE_TO_GROUND,
-            disableDepthTestDistance: Number.POSITIVE_INFINITY,
+            verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+            heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+            disableDepthTestDistance: 5000000,
             scaleByDistance: new Cesium.NearFarScalar(1.5e2, 1.2, 8.0e6, 0.4),
             translucencyByDistance: new Cesium.NearFarScalar(1.5e2, 1.0, 1.2e7, 0.0),
           },
@@ -103,7 +103,7 @@ export function useGeopoliticalLayer(viewer: any, isReady: boolean, visible: boo
             verticalOrigin: Cesium.VerticalOrigin.TOP,
             pixelOffset: new Cesium.Cartesian2(0, 10),
             distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 4.0e6),
-            disableDepthTestDistance: Number.POSITIVE_INFINITY,
+            disableDepthTestDistance: 5000000,
           }
         });
         entitiesRef.current.push(starEntity);

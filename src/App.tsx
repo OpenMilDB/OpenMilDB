@@ -26,6 +26,7 @@ export default function App() {
   const {
     treeWidth,
     telemetryHeight,
+    setTelemetryHeight,
     isResizingTree,
     isResizingTelemetry,
     setIsResizingTree,
@@ -136,7 +137,7 @@ export default function App() {
         </div>
       </div>
       <div onMouseDown={() => setIsResizingTelemetry(true)} style={{ height: '6px', cursor: 'row-resize', backgroundColor: isResizingTelemetry ? '#007acc' : '#222222', zIndex: 10 }} />
-      <BottomPanel height={telemetryHeight} activeTab={activeTab} onTabChange={setActiveTab} selectedUnit={units.find(u => u.id === selectedUnitId) ? { ...units.find(u => u.id === selectedUnitId)!, parentId: null, elevation: units.find(u => u.id === selectedUnitId)!.elevation || 0, affiliation: 'FRIENDLY', echelon: units.find(u => u.id === selectedUnitId)!.echelon || 'Unknown' } : null} activeCountryCode={activeCountryCode} factbookData={factbookData} orbatData={orbatData} logs={logs} />
+      <BottomPanel height={telemetryHeight} setHeight={setTelemetryHeight} activeTab={activeTab} onTabChange={setActiveTab} selectedUnit={units.find(u => u.id === selectedUnitId) ? { ...units.find(u => u.id === selectedUnitId)!, parentId: null, elevation: units.find(u => u.id === selectedUnitId)!.elevation || 0, affiliation: 'FRIENDLY', echelon: units.find(u => u.id === selectedUnitId)!.echelon || 'Unknown' } : null} activeCountryCode={activeCountryCode} factbookData={factbookData} orbatData={orbatData} logs={logs} />
     </div>
   );
 }

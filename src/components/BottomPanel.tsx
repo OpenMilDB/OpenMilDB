@@ -4,6 +4,7 @@ import { FactbookPanel } from './FactbookPanel';
 
 interface BottomPanelProps {
   height: number;
+  setHeight: (height: number) => void;
   activeTab: string;
   onTabChange: (tab: string) => void;
   selectedUnit: (OrbatUnit & { higherFormation?: string }) | null;
@@ -14,7 +15,7 @@ interface BottomPanelProps {
 }
 
 export const BottomPanel: React.FC<BottomPanelProps> = ({
-  height, activeTab, onTabChange, selectedUnit, activeCountryCode, factbookData, orbatData, logs,
+  height, setHeight, activeTab, onTabChange, selectedUnit, activeCountryCode, factbookData, orbatData, logs,
 }) => {
   const tabs = [
     { id: 'details', label: 'Unit Details' },
@@ -22,6 +23,16 @@ export const BottomPanel: React.FC<BottomPanelProps> = ({
     { id: 'orbat', label: 'ORBAT' },
     { id: 'logs', label: 'Logs' },
   ];
+
+  const toggleMaximize = () => {
+    const maxHeight = window.innerHeight * 0.75;
+    // If already maximized (within a 10px buffer), restore to default height (200px)
+    if (height >= maxHeight - 10) {
+      setHeight(200);
+    } else {
+      setHeight(maxHeight);
+    }
+  };
 
   const renderTabContent = () => {
     switch (activeTab) {
@@ -85,10 +96,19 @@ export const BottomPanel: React.FC<BottomPanelProps> = ({
 
   return (
     <div style={{ height: `${height}px`, flexShrink: 0, borderTop: '1px solid #333', background: '#161616', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-      <div style={{ display: 'flex', background: '#1a1a1a', borderBottom: '1px solid #333', padding: '0 10px' }}>
-        {tabs.map((tab) => (
-          <div key={tab.id} onClick={() => onTabChange(tab.id)} style={{ padding: '8px 16px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold', color: activeTab === tab.id ? '#fff' : '#888', borderBottom: activeTab === tab.id ? '2px solid #007acc' : '2px solid transparent' }}>{tab.label.toUpperCase()}</div>
-        ))}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#1a1a1a', borderBottom: '1px solid #333', padding: '0 10px' }}>
+        <div style={{ display: 'flex' }}>
+          {tabs.map((tab) => (
+            <div key={tab.id} onClick={() => onTabChange(tab.id)} style={{ padding: '8px 16px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold', color: activeTab === tab.id ? '#fff' : '#888', borderBottom: activeTab === tab.id ? '2px solid #007acc' : '2px solid transparent' }}>{tab.label.toUpperCase()}</div>
+          ))}
+        </div>
+        <button 
+          onClick={toggleMaximize} 
+          style={{ background: 'none', border: 'none', color: '#888', cursor: 'pointer', fontSize: '16px', padding: '0 10px', display: 'flex', alignItems: 'center' }} 
+          title="Maximize/Restore"
+        >
+          ⤢
+        </button>
       </div>
       <div style={{ flex: 1, overflowY: 'auto' }}>{renderTabContent()}</div>
     </div>

@@ -27,6 +27,29 @@
     - **Scroll Refinement**: Added 32px bottom padding to the scrollable container to prevent content clipping.
 - **Consequences**: significantly improved data density and scannability, making the interface feel like a professional intelligence tool.
 
+
+### Bottom Panel UX Enhancements
+
+- **Context**: The bottom panel was previously limited to ~1/3 of the viewport height (500px), which made reading long Factbook entries or complex ORBAT trees difficult. Users also lacked a quick way to toggle between compact and expanded views.
+- **Decision**: Increase the maximum drag-resize limit to 80% of window height and add a Maximize/Restore toggle.
+- **Implementation**:
+    - **Increased Resize Limit**: Updated `usePanelLayout.ts` to allow dragging the bottom panel up to 80% of `window.innerHeight`.
+    - **Maximize Toggle**: Added a `⤢` button to `BottomPanel.tsx` that snaps the height to 75% of the viewport or restores it to 200px.
+    - **Automated Resize**: Refactored `usePanelLayout.ts` to use a `useEffect` that triggers `viewer.resize()` automatically whenever `treeWidth` or `telemetryHeight` changes, ensuring Cesium always fills its container without manual trigger calls in event handlers.
+- **Consequences**: significantly improved usability for data-heavy views while maintaining a responsive 3D globe.
+
+
+### CesiumJS Billboard Depth-Testing and Terrain Clipping Fix
+
+- **Context**: Country flags and capital stars were clipping into the 3D globe when tilted and were visible through the Earth even when on the far side.
+- **Decision**: Enable globe-wide depth testing and adjust billboard rendering parameters to balance terrain clipping prevention with proper occlusion.
+- **Implementation**:
+    - **Global Depth Test**: Enabled `viewer.scene.globe.depthTestAgainstTerrain = true` by default in `useCesiumViewer.ts` and ensured it persists in `useMapTerrain.ts`.
+    - **Clamping**: Switched flags and stars to `Cesium.HeightReference.CLAMP_TO_GROUND`.
+    - **Vertical Origin**: Set stars to `Cesium.VerticalOrigin.BOTTOM` to keep them above terrain surface.
+    - **Bounded Depth Test**: Replaced `Number.POSITIVE_INFINITY` with `5,000,000` meters for `disableDepthTestDistance`. This allows icons to "cheat" depth testing at close ranges (preventing terrain flickering/clipping during tilt) while ensuring the globe correctly occludes them at planetary distances.
+- **Consequences**: Realistic icon rendering that respects both local terrain slopes and global horizon occlusion.
+
 ### Completed Milestones
 - Created `/shared` directory for domain logic and types.
 - Modularized Electron DB (`electron/db.ts`) and IPC (`electron/ipc.ts`).

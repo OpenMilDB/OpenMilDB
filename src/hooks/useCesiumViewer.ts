@@ -60,6 +60,9 @@ export function useCesiumViewer(containerId: string) {
       terrainProvider: new Cesium.EllipsoidTerrainProvider(),
     });
 
+    // Ensure depth testing against terrain is enabled to prevent icons showing through the globe
+    viewer.scene.globe.depthTestAgainstTerrain = true;
+
     // Remap camera inputs to GIS/tactical controls
     configureCameraControls(viewer, Cesium);
 
