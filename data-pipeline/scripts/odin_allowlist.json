@@ -1,0 +1,32 @@
+[
+  {
+    "id": "USA-OOB",
+    "url": "https://odin.tradoc.army.mil/DATEWORLD/Organization/USA",
+    "country_code": "USA",
+    "domain": "LAND"
+  },
+  {
+    "id": "CHN-OOB",
+    "url": "https://odin.tradoc.army.mil/DATEWORLD/Organization/CHN",
+    "country_code": "CHN",
+    "domain": "LAND"
+  },
+  {
+    "id": "TWN-OOB",
+    "url": "https://odin.tradoc.army.mil/DATEWORLD/Organization/TWN",
+    "country_code": "TWN",
+    "domain": "LAND"
+  },
+  {
+    "id": "NZL-OOB",
+    "url": "https://odin.tradoc.army.mil/DATEWORLD/Organization/NZL",
+    "country_code": "NZL",
+    "domain": "LAND"
+  },
+  {
+    "id": "AUS-OOB",
+    "url": "https://odin.tradoc.army.mil/DATEWORLD/Organization/AUS",
+    "country_code": "AUS",
+    "domain": "LAND"
+  }
+]

@@ -15,7 +15,7 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-DEFAULT_ALLOWLIST = Path("sources/odin_allowlist.json")
+DEFAULT_ALLOWLIST = Path("scripts/odin_allowlist.json")
 DEFAULT_RAW_DIR = Path("external/odin/raw")
 DEFAULT_MANIFEST = Path("external/odin/manifest.json")
 VALID_COUNTRIES = {"USA", "CHN", "RUS", "UKR", "TWN", "JPN", "KOR", "PRK", "NZL", "AUS"}
