@@ -14,6 +14,9 @@ export const IPC_CHANNELS = {
   
   /** Populates the sidebar ORBAT tree and renders unit SIDC icons on the globe */
   GET_ORBAT_TREE: 'db:getOrbatTree',
+
+  /** Fetches all countries with their national OOBs and units for the unified tree panel */
+  GET_ALL_COUNTRIES_WITH_ORBATS: 'db:getAllCountriesWithOrbats',
 } as const;
 
 export type IpcChannel = typeof IPC_CHANNELS[keyof typeof IPC_CHANNELS];

@@ -99,10 +99,10 @@
 - **Fallback Logic**: SQL `COALESCE(capital_lat, lat)` is used in the main process to ensure the renderer receives valid coordinates even if capital-specific data is missing.
 - **Type Safety**: IPC responses are now strictly typed via `@shared/types`.
 
-### Project Status
-- **Completed**: Refined ORBAT tree navigation and sidebar hierarchy.
+### Interactive Unit Node Expansion in ORBAT Tree
 
-- **Next Steps**:
-    - Implement `better-sqlite3` and `umzug` for production-grade database management.
-    - Verify data ingestion coverage for fictional/training entities.
-    - Add support for real-time telemetry updates in the Bottom Panel.
+- **Context**: Subordinate units (such as SAM battalions under air defense groups) were nested in the recursive tree structure, but clicking parent units in `OrbatTreePanel` only triggered selection without expanding/collapsing child nodes.
+- **Decision**: Update `OrbatTreePanel` click handling so that clicking any unit node with child subordinates toggles its expansion state in addition to selecting it.
+- **Implementation**:
+    - Modified `src/components/OrbatTreePanel.tsx` unit click handler to toggle `expandedNodes` when `hasChildren` is true.
+- **Consequences**: Users can now interactively expand and collapse parent units (like groups and brigades) to view all subordinate battalions and units loaded from the database.

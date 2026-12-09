@@ -38,5 +38,12 @@ export const dbService = {
    */
   getOrbatTree: async (orbatId: string): Promise<OrbatUnit[]> => {
     return window.electron.getOrbatTree(orbatId);
+  },
+
+  /**
+   * Fetches all countries with their national OOBs and units for the unified tree panel.
+   */
+  getAllCountriesWithOrbats: async () => {
+    return window.electron.getAllCountriesWithOrbats();
   }
 };

@@ -46,13 +46,44 @@ export default function App() {
   const [sunlightEnabled, setSunlightEnabled] = useState(false);
   const [hillshadingEnabled, setHillshadingEnabled] = useState(true);
 
-  const [units] = useState<(TacticalUnit & { countryCode?: string })[]>(INITIAL_TACTICAL_UNITS);
+  const [dbCountries, setDbCountries] = useState<any[]>([]);
+  const [dbOobs, setDbOobs] = useState<any[]>([]);
+  const [units, setUnits] = useState<(TacticalUnit & { countryCode?: string })[]>(INITIAL_TACTICAL_UNITS);
   const [activeTab, setActiveTab] = useState<string>('logs');
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
   const [activeCountryCode, setActiveCountryCode] = useState<string | null>(null);
   const [factbookData, setFactbookData] = useState<FactbookProfile | null>(null);
   const [orbatData, setOrbatData] = useState<any[] | null>(null);
   const [logs, setLogs] = useState<string[]>(['[OK] Map terrain, lighting, and MIL-STD-2525 unit layers online.']);
+
+  useEffect(() => {
+    dbService.getAllCountriesWithOrbats().then(data => {
+      if (data && data.countries && data.countries.length > 0) {
+        setDbCountries(data.countries);
+        setDbOobs(data.oobs || []);
+        const allUnits = [...(data.units || []), ...(data.scenarioUnits || [])];
+        if (allUnits.length > 0) {
+          const mappedUnits = allUnits.map(u => ({
+            id: u.id,
+            name: u.name,
+            sidc: u.sidc || 'SFGPUCI---*****',
+            echelon: u.echelon || 'UNIT',
+            lat: u.lat !== undefined ? u.lat : 0,
+            lon: u.lon !== undefined ? u.lon : 0,
+            elevation: u.elevation !== undefined ? u.elevation : 0,
+            affiliation: u.affiliation || 'FRIENDLY',
+            parentId: u.parentId || null,
+            orbatId: u.orbatId || undefined,
+            countryCode: u.countryCode || undefined
+          }));
+          setUnits(mappedUnits);
+          setLogs(prev => [...prev, `[OK] Loaded ${data.countries.length} countries and ${allUnits.length} ORBAT units from database.`]);
+        }
+      }
+    }).catch(err => {
+      console.warn('Failed to load database ORBAT tree, using mock units:', err);
+    });
+  }, []);
 
   useMapLayers(viewer, isReady, activeBaseMapId, overlays);
   useMapTerrain(viewer, isReady, terrainEnabled, sunlightEnabled, hillshadingEnabled);
@@ -122,6 +153,8 @@ export default function App() {
         <div style={{ width: `${treeWidth}px`, flexShrink: 0, borderRight: '1px solid #333', padding: '15px 10px', background: '#1a1a1a', display: 'flex', flexDirection: 'column' }}>
           <h3 style={{ margin: '0 0 10px 0', fontSize: 14, color: '#888', flexShrink: 0 }}>ORBAT TREE</h3>
           <OrbatTreePanel 
+            countries={dbCountries}
+            oobs={dbOobs}
             units={units} 
             selectedUnitId={selectedUnitId} 
             onUnitClick={handleUnitClick}

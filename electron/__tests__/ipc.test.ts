@@ -45,11 +45,21 @@ describe('IPC Handlers Registration and Basic Connectivity', () => {
     expect(ipcMain.handle).toHaveBeenCalledWith(IPC_CHANNELS.GET_FACTBOOK, expect.any(Function));
     expect(ipcMain.handle).toHaveBeenCalledWith(IPC_CHANNELS.GET_ORBATS_BY_COUNTRY, expect.any(Function));
     expect(ipcMain.handle).toHaveBeenCalledWith(IPC_CHANNELS.GET_ORBAT_TREE, expect.any(Function));
+    expect(ipcMain.handle).toHaveBeenCalledWith(IPC_CHANNELS.GET_ALL_COUNTRIES_WITH_ORBATS, expect.any(Function));
   });
 
   it('db:getCapitals should return empty array when DB is empty but schema exists', async () => {
     const handler = registeredHandlers[IPC_CHANNELS.GET_CAPITALS];
     const result = await handler();
     expect(result).toEqual([]);
+  });
+
+  it('db:getAllCountriesWithOrbats should return structured collections', async () => {
+    const handler = registeredHandlers[IPC_CHANNELS.GET_ALL_COUNTRIES_WITH_ORBATS];
+    const result = await handler();
+    expect(result).toHaveProperty('countries');
+    expect(result).toHaveProperty('oobs');
+    expect(result).toHaveProperty('units');
+    expect(result).toHaveProperty('scenarioUnits');
   });
 });

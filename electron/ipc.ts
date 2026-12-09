@@ -145,4 +145,54 @@ export function registerIpcHandlers() {
       return [];
     }
   });
+
+  // 5. db:getAllCountriesWithOrbats - Returns all countries, national OOBs, and units for the unified tree
+  ipcMain.handle(IPC_CHANNELS.GET_ALL_COUNTRIES_WITH_ORBATS, async () => {
+    const db = getDb();
+    if (!db) return { countries: [], oobs: [], units: [], scenarioUnits: [] };
+    
+    try {
+      const countries = db.prepare(`
+        SELECT iso_code as isoCode, name, flag_path as flagPath
+        FROM countries
+        ORDER BY name
+      `).all();
+
+      const oobs = db.prepare(`
+        SELECT id, name, iso_code as isoCode, classification, effective_date as effectiveDate
+        FROM national_oobs
+      `).all();
+
+      const units = db.prepare(`
+        SELECT 
+          id, 
+          oob_id as orbatId, 
+          parent_id as parentId, 
+          name, 
+          sidc, 
+          echelon 
+        FROM oob_units
+      `).all();
+
+      const scenarioUnits = db.prepare(`
+        SELECT 
+          id, 
+          orbat_id as orbatId, 
+          parent_id as parentId, 
+          name, 
+          sidc, 
+          echelon, 
+          affiliation, 
+          lat, 
+          lon, 
+          elevation 
+        FROM orbat_units
+      `).all();
+
+      return { countries, oobs, units, scenarioUnits };
+    } catch (err) {
+      console.error(`Error in ${IPC_CHANNELS.GET_ALL_COUNTRIES_WITH_ORBATS}:`, err);
+      return { countries: [], oobs: [], units: [], scenarioUnits: [] };
+    }
+  });
 }

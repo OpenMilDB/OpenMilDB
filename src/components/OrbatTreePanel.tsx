@@ -2,7 +2,9 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { TacticalUnit } from '../hooks/useSymbolLayer';
 
 interface OrbatTreePanelProps {
-  units: (TacticalUnit & { countryCode?: string, parentId?: string | null })[];
+  countries?: { isoCode: string; name: string; flagPath?: string }[];
+  oobs?: { id: string; name: string; isoCode: string; classification?: string }[];
+  units: (TacticalUnit & { countryCode?: string, parentId?: string | null, orbatId?: string })[];
   selectedUnitId: string | null;
   onUnitClick: (unitId: string) => void;
   onCountryClick?: (countryCode: string) => void;
@@ -11,45 +13,86 @@ interface OrbatTreePanelProps {
 interface TreeNode {
   id: string;
   name: string;
-  type: 'country' | 'group' | 'unit';
+  type: 'country' | 'orbat' | 'group' | 'unit';
   children: TreeNode[];
 }
 
 export const OrbatTreePanel: React.FC<OrbatTreePanelProps> = ({
-  units, selectedUnitId, onUnitClick, onCountryClick,
+  countries, oobs, units, selectedUnitId, onUnitClick, onCountryClick,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set());
 
   const treeData = useMemo(() => {
-    const countries: Record<string, TreeNode> = {};
+    if (countries && countries.length > 0) {
+      return countries.map(country => {
+        const countryOobs = (oobs || []).filter(o => o.isoCode === country.isoCode);
+        const countryUnits = units.filter(u => u.countryCode === country.isoCode || countryOobs.some(o => o.id === u.orbatId));
+
+        const orbatNodes: TreeNode[] = countryOobs.map(oob => {
+          const oobUnits = units.filter(u => u.orbatId === oob.id);
+          const buildSubTree = (unitList: typeof units, parentId: string | null = null): TreeNode[] => 
+            unitList.filter(u => (u.parentId || null) === parentId).map(u => ({
+              id: u.id, name: u.name, type: 'unit' as const, children: buildSubTree(unitList, u.id)
+            }));
+          const rootUnits = buildSubTree(oobUnits, null);
+          return {
+            id: `orbat-${oob.id}`,
+            name: oob.name,
+            type: 'orbat' as const,
+            children: rootUnits
+          };
+        });
+
+        const unassignedUnits = countryUnits.filter(u => !u.orbatId && !countryOobs.some(o => o.id === u.orbatId));
+        function buildSubTreeUnits(list: typeof units, pid: string): TreeNode[] {
+          return list.filter(u => u.parentId === pid).map(u => ({
+            id: u.id, name: u.name, type: 'unit' as const, children: buildSubTreeUnits(list, u.id)
+          }));
+        }
+        const unassignedTree = unassignedUnits.filter(u => !u.parentId).map(u => ({
+          id: u.id, name: u.name, type: 'unit' as const, children: buildSubTreeUnits(unassignedUnits, u.id)
+        }));
+
+        const allChildren = [...orbatNodes, ...unassignedTree];
+
+        return {
+          id: `country-${country.isoCode}`,
+          name: `${country.name} (${country.isoCode})`,
+          type: 'country' as const,
+          children: allChildren
+        };
+      });
+    }
+
+    const cMap: Record<string, TreeNode> = {};
     units.forEach(u => {
       const cc = u.countryCode || 'COALITION';
-      if (!countries[cc]) countries[cc] = { id: `country-${cc}`, name: cc, type: 'country', children: [] };
+      if (!cMap[cc]) cMap[cc] = { id: `country-${cc}`, name: cc, type: 'country', children: [] };
     });
 
     const buildSubTree = (unitList: typeof units, parentId: string | null = null): TreeNode[] => 
       unitList.filter(u => (u.parentId || null) === parentId).map(u => ({
-        id: u.id, name: u.name, type: 'unit', children: buildSubTree(unitList, u.id)
+        id: u.id, name: u.name, type: 'unit' as const, children: buildSubTree(unitList, u.id)
       }));
 
-    Object.keys(countries).forEach(cc => {
+    Object.keys(cMap).forEach(cc => {
       const cUnits = units.filter(u => (u.countryCode || 'COALITION') === cc);
-      if (cUnits.some(u => u.parentId)) countries[cc].children = buildSubTree(cUnits, null);
+      if (cUnits.some(u => u.parentId)) cMap[cc].children = buildSubTree(cUnits, null);
       else {
         const groups: Record<string, TreeNode> = {};
         cUnits.forEach(u => {
           const hf = u.higherFormation || 'UNASSIGNED';
           if (!groups[hf]) {
             groups[hf] = { id: `group-${cc}-${hf}`, name: hf, type: 'group', children: [] };
-            countries[cc].children.push(groups[hf]);
+            cMap[cc].children.push(groups[hf]);
           }
           groups[hf].children.push({ id: u.id, name: u.name, type: 'unit', children: [] });
         });
       }
     });
-    return Object.values(countries);
-  }, [units]);
+    return Object.values(cMap);
+  }, [countries, oobs, units]);
 
   useEffect(() => {
     if (selectedUnitId) {
@@ -89,18 +132,25 @@ export const OrbatTreePanel: React.FC<OrbatTreePanelProps> = ({
             fontSize: '12px', userSelect: 'none', border: isSelected ? '1px solid #1177bb' : '1px solid transparent'
           }}
           onClick={() => {
-            if (node.type === 'unit') onUnitClick(node.id);
-            else {
+            if (node.type === 'unit') {
+              onUnitClick(node.id);
+            }
+            if (hasChildren) {
               const next = new Set(expandedNodes);
               next.has(node.id) ? next.delete(node.id) : next.add(node.id);
               setExpandedNodes(next);
-              if (node.type === 'country' && onCountryClick) onCountryClick(node.id.replace('country-', ''));
+            }
+            if (node.type === 'country' && onCountryClick) {
+              onCountryClick(node.id.replace('country-', ''));
             }
           }}
         >
           {hasChildren ? <span style={{ marginRight: 6, width: 10, fontSize: 10, color: '#888' }}>{isExpanded ? '▼' : '▶'}</span> : <span style={{ marginRight: 6, width: 10 }} />}
-          <span style={{ fontWeight: node.type === 'country' ? '600' : '400', color: node.type === 'country' ? '#5eb7ff' : (node.type === 'group' ? '#999' : 'inherit') }}>
-            {node.type === 'country' ? `⚐ ${node.name}` : node.name}
+          <span style={{ 
+            fontWeight: node.type === 'country' ? '600' : (node.type === 'orbat' ? '500' : '400'), 
+            color: node.type === 'country' ? '#5eb7ff' : (node.type === 'orbat' ? '#dcdcaa' : (node.type === 'group' ? '#999' : 'inherit')) 
+          }}>
+            {node.type === 'country' ? `⚐ ${node.name}` : (node.type === 'orbat' ? `📋 ${node.name}` : node.name)}
           </span>
         </div>
         {hasChildren && isExpanded && <div>{node.children.map(child => renderNode(child, depth + 1))}</div>}

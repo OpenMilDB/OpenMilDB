@@ -11,5 +11,6 @@ contextBridge.exposeInMainWorld('electron', {
   getCapitals: () => ipcRenderer.invoke('db:getCapitals'),
   getFactbook: (isoCode) => ipcRenderer.invoke('db:getFactbook', isoCode),
   getOrbatsByCountry: (isoCode) => ipcRenderer.invoke('db:getOrbatsByCountry', isoCode),
-  getOrbatTree: (orbatId) => ipcRenderer.invoke('db:getOrbatTree', orbatId)
+  getOrbatTree: (orbatId) => ipcRenderer.invoke('db:getOrbatTree', orbatId),
+  getAllCountriesWithOrbats: () => ipcRenderer.invoke('db:getAllCountriesWithOrbats')
 });
