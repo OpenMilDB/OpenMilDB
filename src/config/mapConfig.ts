@@ -45,4 +45,11 @@ export const DEFAULT_OVERLAYS: OverlayOption[] = [
     url: 'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
     visible: false,
   },
+  {
+    id: 'geopolitical_layer',
+    name: 'National Capitals & Flags',
+    type: 'internal',
+    url: '',
+    visible: true,
+  },
 ];

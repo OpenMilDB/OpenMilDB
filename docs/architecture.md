@@ -46,6 +46,19 @@ flowchart TD
 
             Tree["Interactive ORBAT Tree"]
         end
+
+## Geopolitical Layer (Capitals & Flags)
+
+The application includes a unified Geopolitical Layer that visualizes national identity and administrative centers.
+
+- **National Flags**: Rendered as billboards at country centroids (sourced from OpenFactBook `lat`/`lon`).
+- **Capital Stars**: Gold star icons rendered at precise capital coordinates (`capital_lat`/`capital_lon`).
+- **Dynamic Styling**: 
+    - Flags are scaled for visibility at high altitudes.
+    - Capital stars and labels fade in as the camera approaches (below 5,000km).
+- **Toggle Control**: Managed via the "National Capitals & Flags" overlay in the Layer Picker.
+- **Asset Management**: Flag assets are stored in `public/media/flags/` and mirrored from `external/OpenMilData`.
+
     end
 
     Fastify <-->|"HTTP REST API"| ElectronRenderer

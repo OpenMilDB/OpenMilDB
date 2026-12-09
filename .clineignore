@@ -26,5 +26,6 @@ pnpm-lock.yaml
 # Heavy Static Assets (CesiumJS bundles, tiles, icons)
 public/cesium/
 public/Cesium/
+public/media/
 external/OpenMilData/external/media/
 

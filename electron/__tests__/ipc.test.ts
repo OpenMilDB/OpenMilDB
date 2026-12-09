@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { ipcMain } from 'electron';
 import { registerIpcHandlers } from '../ipc.ts';
-import { IPC_CHANNELS } from '@shared/constants/ipc.ts';
+import { IPC_CHANNELS } from '../../shared/constants/ipc.ts';
 import { initDb, closeDb, getDb } from '../db.ts';
 import * as fs from 'fs';
 import * as path from 'path';

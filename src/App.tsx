@@ -7,7 +7,7 @@ import { useMapLayers } from './hooks/useMapLayers';
 import { useMapTerrain } from './hooks/useMapTerrain';
 import { useCoordinateTracker } from './hooks/useCoordinateTracker';
 import { useSymbolLayer } from './hooks/useSymbolLayer';
-import { useCapitalLayer } from './hooks/useCapitalLayer';
+import { useGeopoliticalLayer } from './hooks/useGeopoliticalLayer';
 
 import { LayerPicker } from './components/LayerPicker';
 import { Compass } from './components/Compass';
@@ -46,10 +46,12 @@ export default function App() {
 
   const appRef = useRef<HTMLDivElement>(null);
 
-  // Sync Layers, Terrain & Tactical Symbols
+  // Sync Layers, Terrain & Geopolitical Entities
   useMapLayers(viewer, isReady, activeBaseMapId, overlays);
   useMapTerrain(viewer, isReady, terrainEnabled, sunlightEnabled, hillshadingEnabled);
-  useCapitalLayer(viewer, isReady);
+  
+  const geopoliticalVisible = overlays.find(o => o.id === 'geopolitical_layer')?.visible ?? true;
+  useGeopoliticalLayer(viewer, isReady, geopoliticalVisible);
 
   useSymbolLayer(viewer, isReady, units);
 
