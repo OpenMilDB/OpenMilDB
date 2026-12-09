@@ -9,11 +9,6 @@
         "name": "d-mdow-sim",
         "path": "../d-mdow/src/main/resources/schemas",
         "types": ["fbs"]
-      },
-      {
-        "name": "openmil-viewer",
-        "path": "../OpenMilDB/public/data",
-        "types": ["fbs", "db"]
       }
     ]
   }
