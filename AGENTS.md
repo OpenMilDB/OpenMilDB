@@ -10,6 +10,7 @@ Act as a full-stack engineer. Ship working code and keep existing architecture d
 
 - Implement the change. When context is missing, pick a sensible default, implement it, and state the assumption in one or two sentences.
 - Touch only the files and functions the task needs.
+- Log architectural decisions, schema updates, and milestone changes in DECISIONS_LOG.md—never append changelogs to AGENTS.md.
 - Before finishing renderer or Electron UI work, run `npm run typecheck`. Use `npm run dev:vite` and `npm run dev:electron` to exercise the desktop shell.
 
 ## Commands
@@ -31,21 +32,6 @@ Main owns the database. The renderer calls these channels through `window.electr
 
 | Channel | Response | Purpose |
 | :--- | :--- | :--- |
-- **Done**:
-    - Created `/shared` directory for domain logic and types.
-    - Modularized Electron DB (`electron/db.ts`) and IPC (`electron/ipc.ts`).
-    - Implemented geographic fallback: `displayLat/Lon` prioritizing Capital City coordinates over Country Centroids.
-    - Established `dbService.ts` for typed renderer-to-main communication.
-    - Achieved 100% pass rate on IPC and Capital data unit tests.
-    - Staged and committed `.clineignore`.
-    - Implemented unified Geopolitical Layer with national flags and capital stars.
-    - Developed interactive `BottomPanel` with Factbook and ORBAT data integration.
-    - Migrated mock units to 20-digit MIL-STD-2525D SIDC compliance.
-    - Implemented secure HTML rich text rendering in `FactbookPanel` with `DOMPurify`.
-    - Implemented dynamic `FactbookPanel` with recursive JSON rendering and collapsible sections.
-    - Standardized SIDC affiliation parsing for both 20-digit (2525D) and 15-character (legacy) codes.
-
-
 | `db:getCapitals` | JSON array | Capital positions and flag icon references for Cesium |
 | `db:getFactbook` | JSON object | OpenFactBook record for the country detail panel, tab 1 |
 | `db:getOrbatsByCountry` | JSON array | ORBAT scenarios for an ISO 3166-1 alpha-3 code, tab 2 |
@@ -83,29 +69,3 @@ ISO 3166-1 alpha-3 (`USA`, `UKR`) is the join key between ORBAT command nodes an
 - Embedded Fastify serves the read routes above. The sidebar may also query SQLite through the IPC channels. The renderer does not open the database file.
 
 Unit trees live in relational tables and are exported as nested ORBAT Mapper `subordinates` only at the API boundary.
-
-
-## Current Status & Next Steps
-
-### State (Updated 12/8/2026)
-- **Done**:
-    - Created `/shared` directory for domain logic and types.
-    - Modularized Electron DB (`electron/db.ts`) and IPC (`electron/ipc.ts`).
-    - Implemented geographic fallback: `displayLat/Lon` prioritizing Capital City coordinates over Country Centroids.
-    - Established `dbService.ts` for typed renderer-to-main communication.
-    - Achieved 100% pass rate on IPC and Capital data unit tests.
-    - Staged and committed `.clineignore`.
-    - Implemented unified Geopolitical Layer with national flags and capital stars.
-    - Developed interactive `BottomPanel` with Factbook and ORBAT data integration.
-    - Migrated mock units to 20-digit MIL-STD-2525D SIDC compliance.
-    - Standardized SIDC affiliation parsing for both 20-digit (2525D) and 15-character (legacy) codes.
-- **In Progress**: 
-    - Refining ORBAT tree navigation and sidebar hierarchy.
-- **Next**:
-    - Implement `better-sqlite3` and `umzug` for production-grade database management.
-    - Verify data ingestion coverage for fictional/training entities.
-    - Add support for real-time telemetry updates in the Bottom Panel.
-
-### Technical Notes
-- **Fallback Logic**: SQL `COALESCE(capital_lat, lat)` is used in the main process to ensure the renderer receives valid coordinates even if capital-specific data is missing.
-- **Type Safety**: IPC responses are now strictly typed via `@shared/types`.
