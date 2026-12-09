@@ -16,9 +16,12 @@ Act as a full-stack engineer. Ship working code and keep existing architecture d
 
 ```bash
 npm run typecheck      # tsc --noEmit
+npm run test           # Run shared and electron unit tests
 npm run dev:vite       # Vite renderer on http://127.0.0.1:3000
 npm run dev:electron   # Electron against that URL (requires VITE_DEV_SERVER_URL)
 ```
+
+`npm run test:shared` runs pure domain logic tests. `npm run test:electron` runs main-process tests with Electron mocks. `cd data-pipeline && npm run test` runs the build-pipeline ingestion tests.
 
 `npm run dev` frees the port, starts Vite, then launches Electron via `dev:wait-and-electron` once `http://127.0.0.1:3000` responds. `npm run build` runs `npm run typecheck`, then `vite build && electron-builder`.
 

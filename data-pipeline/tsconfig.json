@@ -10,11 +10,15 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "paths": {
+      "@shared/*": ["../shared/*"]
+    }
   },
   "include": [
     "builder/**/*.ts",
-    "schemas/**/*.json"
+    "schemas/**/*.json",
+    "../shared/**/*.ts"
   ],
   "exclude": [
     "node_modules",

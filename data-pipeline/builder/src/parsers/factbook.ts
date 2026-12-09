@@ -2,8 +2,8 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import Database from 'better-sqlite3';
-import { resolveIso3 } from '../utils/iso.js';
-import { parseFactbookCoordinates } from '../utils/coordinates.js';
+import { resolveIso3 } from '@shared/iso.js';
+import { parseFactbookCoordinates } from '@shared/coordinates.js';
 
 const OPENMILDATA_ROOT = path.join(__dirname, '../../../../external/OpenMilData');
 const FACTBOOK_ROOT = path.join(OPENMILDATA_ROOT, 'external/factbook.json');
