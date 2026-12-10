@@ -115,3 +115,34 @@
 - **Implementation**:
     - Modified `src/components/OrbatTreePanel.tsx` unit click handler to toggle `expandedNodes` when `hasChildren` is true.
 - **Consequences**: Users can now interactively expand and collapse parent units (like groups and brigades) to view all subordinate battalions and units loaded from the database.
+
+### ORBAT Tree Country Filtering and Affiliation Selector
+
+- **Context**: Users need the ability to filter visible countries in the ORBAT tree and globe, as well as override country standard identities (Allied / Enemy / Neutral) affecting SIDC symbol rendering everywhere.
+- **Decision**: 
+  1. Added a Filter toggle button in the left ORBAT panel header to the right of the "Collapse All" button.
+  2. When Filter is active, revealed per-country include checkboxes and an Allied / Enemy / Neutral selector.
+  3. Unchecked countries hide their branch in the ORBAT tree and hide their Cesium entities/markers on the globe.
+  4. Selecting Allied / Enemy / Neutral updates country affiliation and dynamically transforms unit SIDC codes (supporting both 20-digit 2525D and 15-character legacy 2525C formats) across tree icons and Cesium symbol layers.
+- **Implementation**:
+  - Added `setAffiliationInSIDC` in `shared/utils/sidc.ts`.
+  - Updated `src/components/OrbatTreePanel.tsx` with filter UI and branch hiding.
+  - Updated `src/App.tsx` with inclusion state, affiliation state, SIDC updates, and visible unit filtering for Cesium.
+- **Consequences**: Provides flexible control over tactical display visibility and national affiliations.
+
+
+### SIDC Symbol Fixes, Arnland Resolution, and Neutral Affiliation Default
+
+- **Context**: Kiwiland armor battalions lost their tank symbol modifier during affiliation changes; Arnland units were missing country code resolution; mock units flashed on startup; and country tree text colors were hardcoded blue with an Allied default.
+- **Decision**:
+  1. Updated armor/mechanized unit templates and OOB SIDC codes from `SFGPUCG-------P` to `SFGPUCT-------P` (`T` for tank/armor).
+  2. Fixed organization parser to correctly resolve Arnland (`ARN`) country codes and names.
+  3. Initialized unit state to `[]` in `src/App.tsx` to eliminate startup flashing of mock test data.
+  4. Updated country name text colors in `OrbatTreePanel.tsx` to dynamically match their affiliation color (Allied blue, Enemy red, Neutral green).
+  5. Changed default affiliation and text color fallback to **Neutral**.
+- **Implementation**:
+  - Updated parser in `data-pipeline/builder/src/parsers/organization.ts`.
+  - Updated SSOT JSON files for KWL and EMU ground templates/OOBs.
+  - Updated `src/App.tsx` and `src/components/OrbatTreePanel.tsx`.
+- **Consequences**: Accurate MIL-STD-2525 symbol rendering for armor units, correct Arnland entity handling, clean startup without test data flashing, and Neutral default affiliation with matching tree text colors.
+

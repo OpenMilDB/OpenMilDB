@@ -18,6 +18,7 @@ import { OrbatTreePanel } from './components/OrbatTreePanel';
 import { getCesiumIonToken, getCartoApiKey } from './utils/keys';
 import { dbService } from './services/dbService';
 import { FactbookProfile } from '@shared/types';
+import { setAffiliationInSIDC } from '@shared/utils/sidc';
 
 export default function App() {
   const { viewer, isReady } = useCesiumViewer('cesiumContainer');
@@ -48,13 +49,54 @@ export default function App() {
 
   const [dbCountries, setDbCountries] = useState<any[]>([]);
   const [dbOobs, setDbOobs] = useState<any[]>([]);
-  const [units, setUnits] = useState<(TacticalUnit & { countryCode?: string })[]>(INITIAL_TACTICAL_UNITS);
+  const [units, setUnits] = useState<(TacticalUnit & { countryCode?: string })[]>([]);
+  const [countryIncluded, setCountryIncluded] = useState<Record<string, boolean>>({});
+  const [countryAffiliations, setCountryAffiliations] = useState<Record<string, 'FRIENDLY' | 'HOSTILE' | 'NEUTRAL'>>({});
   const [activeTab, setActiveTab] = useState<string>('logs');
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
   const [activeCountryCode, setActiveCountryCode] = useState<string | null>(null);
   const [factbookData, setFactbookData] = useState<FactbookProfile | null>(null);
   const [orbatData, setOrbatData] = useState<any[] | null>(null);
   const [logs, setLogs] = useState<string[]>(['[OK] Map terrain, lighting, and MIL-STD-2525 unit layers online.']);
+
+  const handleToggleCountryInclude = useCallback((isoCode: string) => {
+    setCountryIncluded(prev => ({
+      ...prev,
+      [isoCode]: prev[isoCode] === false ? true : false
+    }));
+  }, []);
+
+  const handleSetAllCountryInclude = useCallback((include: boolean) => {
+    const next: Record<string, boolean> = {};
+    dbCountries.forEach(c => {
+      next[c.isoCode] = include;
+    });
+    setCountryIncluded(next);
+  }, [dbCountries]);
+
+  const handleCountryAffiliationChange = useCallback((isoCode: string, affiliation: 'FRIENDLY' | 'HOSTILE' | 'NEUTRAL') => {
+    setCountryAffiliations(prev => ({
+      ...prev,
+      [isoCode]: affiliation
+    }));
+    setUnits(prevUnits => prevUnits.map(u => {
+      const unitCountry = u.countryCode || dbOobs.find(o => o.id === u.orbatId)?.isoCode;
+      if (unitCountry === isoCode || (!unitCountry && isoCode === 'COALITION')) {
+        return {
+          ...u,
+          sidc: setAffiliationInSIDC(u.sidc, affiliation)
+        };
+      }
+      return u;
+    }));
+  }, [dbOobs]);
+
+  const visibleUnits = React.useMemo(() => {
+    return units.filter(u => {
+      const cc = u.countryCode || 'COALITION';
+      return countryIncluded[cc] !== false;
+    });
+  }, [units, countryIncluded]);
 
   useEffect(() => {
     dbService.getAllCountriesWithOrbats().then(data => {
@@ -74,7 +116,7 @@ export default function App() {
             affiliation: u.affiliation || 'FRIENDLY',
             parentId: u.parentId || null,
             orbatId: u.orbatId || undefined,
-            countryCode: u.countryCode || undefined
+            countryCode: u.countryCode || (data.oobs || []).find((o: any) => o.id === u.orbatId)?.isoCode || undefined
           }));
           setUnits(mappedUnits);
           setLogs(prev => [...prev, `[OK] Loaded ${data.countries.length} countries and ${allUnits.length} ORBAT units from database.`]);
@@ -89,7 +131,7 @@ export default function App() {
   useMapTerrain(viewer, isReady, terrainEnabled, sunlightEnabled, hillshadingEnabled);
   const geopoliticalVisible = overlays.find(o => o.id === 'geopolitical_layer')?.visible ?? true;
   useGeopoliticalLayer(viewer, isReady, geopoliticalVisible);
-  useSymbolLayer(viewer, isReady, units);
+  useSymbolLayer(viewer, isReady, visibleUnits);
   const activeBaseMap = BASE_MAPS.find((m) => m.id === activeBaseMapId) || BASE_MAPS[0];
 
   const handleUnitClick = useCallback((unitId: string) => {
@@ -159,6 +201,11 @@ export default function App() {
             selectedUnitId={selectedUnitId} 
             onUnitClick={handleUnitClick}
             onCountryClick={handleCountryClick}
+            countryIncluded={countryIncluded}
+            onToggleCountryInclude={handleToggleCountryInclude}
+            onSetAllCountryInclude={handleSetAllCountryInclude}
+            countryAffiliations={countryAffiliations}
+            onCountryAffiliationChange={handleCountryAffiliationChange}
           />
         </div>
         <div onMouseDown={() => setIsResizingTree(true)} style={{ width: '6px', cursor: 'col-resize', backgroundColor: isResizingTree ? '#007acc' : '#222222', zIndex: 10 }} />

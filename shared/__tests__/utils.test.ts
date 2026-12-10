@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { resolveIso3 } from '../iso';
 import { parseFactbookCoordinates } from '../coordinates';
 import { parseDisString, disCountryToIso3 } from '../dis/dis';
-import { isValidSIDC, getAffiliationFromSIDC } from '../utils/sidc';
+import { isValidSIDC, getAffiliationFromSIDC, setAffiliationInSIDC } from '../utils/sidc';
 
 describe('Shared Utilities', () => {
   describe('iso.ts', () => {
@@ -71,6 +71,12 @@ describe('Shared Utilities', () => {
       expect(getAffiliationFromSIDC('SNGPUCI---*****')).toBe('NEUTRAL');  // 2nd char is N
       
       expect(getAffiliationFromSIDC('invalid')).toBe('UNKNOWN');
+    });
+
+    it('should update affiliation in SIDC correctly', () => {
+      expect(getAffiliationFromSIDC(setAffiliationInSIDC('10031000001211000000', 'HOSTILE'))).toBe('HOSTILE');
+      expect(getAffiliationFromSIDC(setAffiliationInSIDC('SFGPUCI---*****', 'NEUTRAL'))).toBe('NEUTRAL');
+      expect(getAffiliationFromSIDC(setAffiliationInSIDC('SNS---------P', 'FRIENDLY'))).toBe('FRIENDLY');
     });
   });
 });

@@ -39,8 +39,8 @@ export function getAffiliationFromSIDC(sidc: string): 'FRIENDLY' | 'HOSTILE' | '
     }
   }
 
-  // 15-character Legacy (2525C)
-  if (sidc && sidc.length === 15) {
+  // Legacy / string SIDC (10 to 15 characters)
+  if (sidc && sidc.length >= 10 && sidc.length <= 15) {
     const affiliation = sidc.charAt(1).toUpperCase();
     switch (affiliation) {
       case 'F': // Friend
@@ -66,3 +66,31 @@ export function getAffiliationFromSIDC(sidc: string): 'FRIENDLY' | 'HOSTILE' | '
 
   return 'UNKNOWN';
 }
+
+/**
+ * Updates the Standard Identity (Affiliation) in a SIDC string.
+ * Supports both 20-digit (2525D) and 15-character (legacy) codes.
+ */
+export function setAffiliationInSIDC(sidc: string, affiliation: 'FRIENDLY' | 'HOSTILE' | 'NEUTRAL'): string {
+  if (!sidc) return sidc;
+  // 20-digit MIL-STD-2525D
+  if (/^\d{20}$/.test(sidc)) {
+    const codeMap = {
+      FRIENDLY: '3',
+      HOSTILE: '6',
+      NEUTRAL: '4'
+    };
+    return sidc.substring(0, 3) + codeMap[affiliation] + sidc.substring(4);
+  }
+  // Legacy / string SIDC (10 to 15 characters)
+  if (sidc.length >= 10 && sidc.length <= 15) {
+    const codeMap = {
+      FRIENDLY: 'F',
+      HOSTILE: 'H',
+      NEUTRAL: 'N'
+    };
+    return sidc.substring(0, 1) + codeMap[affiliation] + sidc.substring(2);
+  }
+  return sidc;
+}
+

@@ -165,28 +165,32 @@ export function registerIpcHandlers() {
 
       const units = db.prepare(`
         SELECT 
-          id, 
-          oob_id as orbatId, 
-          parent_id as parentId, 
-          name, 
-          sidc, 
-          echelon 
-        FROM oob_units
+          u.id, 
+          u.oob_id as orbatId, 
+          u.parent_id as parentId, 
+          u.name, 
+          u.sidc, 
+          u.echelon,
+          o.iso_code as countryCode
+        FROM oob_units u
+        JOIN national_oobs o ON u.oob_id = o.id
       `).all();
 
       const scenarioUnits = db.prepare(`
         SELECT 
-          id, 
-          orbat_id as orbatId, 
-          parent_id as parentId, 
-          name, 
-          sidc, 
-          echelon, 
-          affiliation, 
-          lat, 
-          lon, 
-          elevation 
-        FROM orbat_units
+          u.id, 
+          u.orbat_id as orbatId, 
+          u.parent_id as parentId, 
+          u.name, 
+          u.sidc, 
+          u.echelon, 
+          u.affiliation, 
+          u.lat, 
+          u.lon, 
+          u.elevation,
+          o.iso_code as countryCode
+        FROM orbat_units u
+        LEFT JOIN national_oobs o ON u.orbat_id = o.id
       `).all();
 
       return { countries, oobs, units, scenarioUnits };

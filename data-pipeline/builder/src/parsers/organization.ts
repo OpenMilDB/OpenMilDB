@@ -311,15 +311,24 @@ function importOdinExport(db: Database.Database, data: OdinExport) {
   }
 
   // 2. Process National OOB (Tier 2)
-  const isoCode = data.organization?.country_code || 'XX';
+  let isoCode = (data.organization?.country_code || 'XX').toUpperCase();
+  if (isoCode === 'XC' || isoCode === 'XX') {
+    const orgName = (data.organization?.name || '').toUpperCase();
+    if (orgName.includes('ARNLAND') || orgName.includes('ARN')) isoCode = 'ARN';
+    else if (orgName.includes('KIWILAND') || orgName.includes('KWL')) isoCode = 'KWL';
+    else if (orgName.includes('EMUTOPIA') || orgName.includes('EMU')) isoCode = 'EMU';
+    else if (orgName.includes('DONOVIA') || orgName.includes('DON')) isoCode = 'DON';
+    else if (orgName.includes('MINARIA') || orgName.includes('MIN')) isoCode = 'MIN';
+  }
   // Check if country exists in countries table to avoid FK violation
   const countryExists = db.prepare('SELECT 1 FROM countries WHERE iso_code = ?').get(isoCode);
+  const finalIso = countryExists ? isoCode : 'KWL';
 
   const oobId = `ODIN-OOB-${data.organization?.id || 'UNNAMED'}`;
   insertOob.run(
     oobId,
     data.organization?.name || 'Imported ODIN OOB',
-    countryExists ? isoCode : 'KWL', // Fallback to KWL (Kiwiland) if country not found
+    finalIso,
     'UNCLASSIFIED'
   );
 

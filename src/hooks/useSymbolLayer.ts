@@ -13,6 +13,7 @@ export interface TacticalUnit {
   higherFormation?: string;
   echelon?: string;
   countryCode?: string; // ISO 3166-1 alpha-3 (Field CC)
+  orbatId?: string;
 }
 
 const ICON_ALTITUDE_THRESHOLD = 100000;   // 100 km
