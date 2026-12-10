@@ -1,5 +1,14 @@
 # Decisions Log
 
+## 2026-12-09
+### MIL-STD-2525D Unit Symbol and Country Flag Rendering in ORBAT Tree Panel
+
+- **Context**: The ORBAT tree panel rendered country flags and unit tactical symbols alongside text hierarchy nodes. Initial implementations resulted in tiny/malformed symbol rendering when passing `uniqueDesignation` (due to SVG viewBox expansion for text labels) and inconsistent flag dimensions.
+- **Decision**:
+  1. Generate `milsymbol` resources for ORBAT tree nodes without `uniqueDesignation` text modifiers, allowing `milsymbol` to produce a tight tactical frame/icon.
+  2. Standardize tree panel icon sizing to `20px x 20px` for unit symbols and `20px x 14px` (`objectFit: 'cover'`) for country flags.
+  3. Ensure robust fallback SIDC handling (`SFGPUCI---*****`) and support for complex 15-character SIDCs (e.g. `SNGPUCIZ---HXCG`).
+
 ## 2026-12-08
 ### Harden Electron IPC Bridge
 
